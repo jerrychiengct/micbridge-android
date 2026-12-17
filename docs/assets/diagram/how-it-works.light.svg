@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 490">
+<style>
+  :root {
+    --bg: #F7F7F9;
+    --bg-grid: #ECECF0;
+    --mask: #F7F7F9;
+    --text: #0B0B0C;
+    --text-muted: #5E5E66;
+    --arrow: #8E8E96;
+    --color-primary-fill: rgba(0,0,0,0.03);
+    --color-primary-stroke: rgba(0,0,0,0.38);
+    --color-secondary-fill: rgba(0,0,0,0.05);
+    --color-secondary-stroke: #1C1C1F;
+    --color-tertiary-fill: rgba(0,0,0,0.03);
+    --color-tertiary-stroke: rgba(0,0,0,0.3);
+    --color-accent-fill: rgba(0,0,0,0.01);
+    --color-accent-stroke: rgba(0,0,0,0.25);
+    --color-alert-fill: rgba(215,0,21,0.08);
+    --color-alert-stroke: #D70015;
+    --color-connector-fill: rgba(0,0,0,0.04);
+    --color-connector-stroke: #5E5E66;
+    --color-neutral-fill: rgba(0,0,0,0.02);
+    --color-neutral-stroke: rgba(0,0,0,0.2);
+    --color-highlight-fill: #FFFFFF;
+    --color-highlight-stroke: #0B0B0C;
+}
+  text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
+  .title { font-size: 18px; font-weight: 700; fill: var(--text); }
+  .name { font-size: 12px; font-weight: 600; fill: var(--text); }
+  .sub { font-size: 9.5px; fill: var(--text-muted); }
+  .tiny { font-size: 8px; fill: var(--text-muted); }
+  .col, .region { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; fill: var(--text-muted); }
+  .live { fill: none; stroke: var(--color-alert-stroke); stroke-width: 1.6; }
+  .ctrl { fill: none; stroke: var(--arrow); stroke-width: 1.2; stroke-dasharray: 4,3; }
+</style>
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/></pattern>
+  <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="var(--arrow)"/></marker>
+  <marker id="arrow-live" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="var(--color-alert-stroke)"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="var(--bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<rect x="222" y="98" width="564" height="324" rx="18" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="238" y="120" class="region">ON YOUR ANDROID PHONE · MICBRIDGE</text>
+<path d="M180,158.0 C210,158.0 209,199.0 239,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M180,234.0 C210,234.0 209,199.0 239,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M180,310.0 C210,310.0 209,199.0 239,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M333,199.0 L348,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M441,199.0 L456,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M549,199.0 L564,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M657,199.0 L672,199.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M765,199.0 C799,199.0 790,158.0 816,158.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M765,199.0 C799,199.0 790,234.0 816,234.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M765,199.0 C799,199.0 790,310.0 816,310.0" class="live" marker-end="url(#arrow-live)"/>
+<path d="M504.0,292 L504.0,242" class="ctrl" marker-end="url(#arrow)"/>
+<rect x="30" y="128" width="150" height="60" rx="10" fill="var(--mask)"/>
+<rect x="30" y="128" width="150" height="60" rx="10" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.2"/>
+<text x="105.0" y="156.5" class="name" text-anchor="middle">Phone mic</text>
+<text x="105.0" y="172.5" class="sub" text-anchor="middle">built-in</text>
+<rect x="30" y="204" width="150" height="60" rx="10" fill="var(--mask)"/>
+<rect x="30" y="204" width="150" height="60" rx="10" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.2"/>
+<text x="105.0" y="226.0" class="name" text-anchor="middle">USB / wired mic</text>
+<text x="105.0" y="242.0" class="sub" text-anchor="middle">incl. wireless</text>
+<text x="105.0" y="254.5" class="sub" text-anchor="middle">USB receivers</text>
+<rect x="30" y="280" width="150" height="60" rx="10" fill="var(--mask)"/>
+<rect x="30" y="280" width="150" height="60" rx="10" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.2"/>
+<text x="105.0" y="308.5" class="name" text-anchor="middle">Headset mic</text>
+<text x="105.0" y="324.5" class="sub" text-anchor="middle">wired</text>
+<rect x="243" y="160" width="90" height="78" rx="10" fill="var(--mask)"/>
+<rect x="243" y="160" width="90" height="78" rx="10" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.2"/>
+<text x="288.0" y="191.0" class="name" text-anchor="middle">Capture</text>
+<text x="288.0" y="207.0" class="sub" text-anchor="middle">format check</text>
+<text x="288.0" y="219.5" class="sub" text-anchor="middle">5 ms blocks</text>
+<rect x="351" y="160" width="90" height="78" rx="10" fill="var(--mask)"/>
+<rect x="351" y="160" width="90" height="78" rx="10" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.2"/>
+<text x="396.0" y="191.0" class="name" text-anchor="middle">Voice care</text>
+<text x="396.0" y="207.0" class="sub" text-anchor="middle">noise floor</text>
+<text x="396.0" y="219.5" class="sub" text-anchor="middle">de-ess · level</text>
+<rect x="459" y="160" width="90" height="78" rx="10" fill="var(--mask)"/>
+<rect x="459" y="160" width="90" height="78" rx="10" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.2"/>
+<text x="504.0" y="191.0" class="name" text-anchor="middle">Your sound</text>
+<text x="504.0" y="207.0" class="sub" text-anchor="middle">17 presets</text>
+<text x="504.0" y="219.5" class="sub" text-anchor="middle">EQ · effects</text>
+<rect x="567" y="160" width="90" height="78" rx="10" fill="var(--mask)"/>
+<rect x="567" y="160" width="90" height="78" rx="10" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.2"/>
+<text x="612.0" y="197.5" class="name" text-anchor="middle">Limiter</text>
+<text x="612.0" y="213.5" class="sub" text-anchor="middle">clip guard</text>
+<rect x="675" y="160" width="90" height="78" rx="10" fill="var(--mask)"/>
+<rect x="675" y="160" width="90" height="78" rx="10" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.2"/>
+<text x="720.0" y="191.0" class="name" text-anchor="middle">Output</text>
+<text x="720.0" y="207.0" class="sub" text-anchor="middle">adaptive</text>
+<text x="720.0" y="219.5" class="sub" text-anchor="middle">buffering</text>
+<rect x="820" y="128" width="150" height="60" rx="10" fill="var(--mask)"/>
+<rect x="820" y="128" width="150" height="60" rx="10" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.2"/>
+<text x="895.0" y="150.0" class="name" text-anchor="middle">Bluetooth speaker</text>
+<text x="895.0" y="166.0" class="sub" text-anchor="middle">media audio</text>
+<text x="895.0" y="178.5" class="sub" text-anchor="middle">any brand</text>
+<rect x="820" y="204" width="150" height="60" rx="10" fill="var(--mask)"/>
+<rect x="820" y="204" width="150" height="60" rx="10" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.2"/>
+<text x="895.0" y="232.5" class="name" text-anchor="middle">Wired / USB audio</text>
+<text x="895.0" y="248.5" class="sub" text-anchor="middle">less delay</text>
+<rect x="820" y="280" width="150" height="60" rx="10" fill="var(--mask)"/>
+<rect x="820" y="280" width="150" height="60" rx="10" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.2"/>
+<text x="895.0" y="308.5" class="name" text-anchor="middle">Phone speaker</text>
+<text x="895.0" y="324.5" class="sub" text-anchor="middle">low volume only</text>
+<rect x="243" y="292" width="522" height="84" rx="10" fill="var(--mask)"/>
+<rect x="243" y="292" width="522" height="84" rx="10" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1.2"/>
+<text x="504.0" y="326.0" class="name" text-anchor="middle">Session control</text>
+<text x="504.0" y="342.0" class="sub" text-anchor="middle">Starts muted. Android verifies the route before Unmute.</text>
+<text x="504.0" y="354.5" class="sub" text-anchor="middle">Keeps running with the screen locked; notification Mute / Stop.</text>
+<text x="30" y="116" class="col">MICROPHONE</text>
+<text x="820" y="116" class="col">SPEAKER</text>
+<text x="512.0" y="269.0" class="tiny">mute / stop</text>
+<text x="504" y="404" class="sub" text-anchor="middle">Processed on the phone. No recordings, cloud upload, ads or analytics.</text>
+<text x="30" y="46" class="title">How MicBridge works</text>
+<text x="30" y="66" class="sub">Your microphone in, your speaker out. Every step runs on the phone.</text>
+<path d="M30,456 L70,456" class="live"/><text x="80" y="459" class="sub">live voice path</text>
+<path d="M200,456 L240,456" class="ctrl"/><text x="250" y="459" class="sub">control</text>
+<text x="970" y="459" class="sub" text-anchor="end">Bluetooth adds its own delay; wired or USB is usually faster.</text>
+</svg>
