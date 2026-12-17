@@ -1,0 +1,13 @@
+{
+  "description": "MicBridge black glass, light",
+  "--bg": "#F7F7F9", "--bg-grid": "#ECECF0", "--mask": "#F7F7F9",
+  "--text": "#0B0B0C", "--text-muted": "#5E5E66", "--arrow": "#8E8E96",
+  "--color-primary-fill": "rgba(0,0,0,0.03)", "--color-primary-stroke": "rgba(0,0,0,0.38)",
+  "--color-secondary-fill": "rgba(0,0,0,0.05)", "--color-secondary-stroke": "#1C1C1F",
+  "--color-tertiary-fill": "rgba(0,0,0,0.03)", "--color-tertiary-stroke": "rgba(0,0,0,0.3)",
+  "--color-accent-fill": "rgba(0,0,0,0.01)", "--color-accent-stroke": "rgba(0,0,0,0.25)",
+  "--color-alert-fill": "rgba(215,0,21,0.08)", "--color-alert-stroke": "#D70015",
+  "--color-connector-fill": "rgba(0,0,0,0.04)", "--color-connector-stroke": "#5E5E66",
+  "--color-neutral-fill": "rgba(0,0,0,0.02)", "--color-neutral-stroke": "rgba(0,0,0,0.2)",
+  "--color-highlight-fill": "#FFFFFF", "--color-highlight-stroke": "#0B0B0C"
+}
