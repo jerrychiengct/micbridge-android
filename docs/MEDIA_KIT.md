@@ -62,7 +62,7 @@ Keep the speaker away from the microphone. Start at low volume and muted. Captur
 **Project:** https://github.com/jerrychiengct/micbridge-android  
 **Optional project support:** https://ko-fi.com/jerrychiengct
 
-Original logo assets: [PNG](../branding/micbridge-icon.png) · [SVG](../branding/micbridge-icon.svg). Existing interface illustrations are labelled design references, not installed-app screenshots. Capture genuine app screenshots and real audio for reviews.
+Logo assets (black glass): [app icon PNG](../branding/glass/micbridge-glass-icon.png) · [SVG](../branding/glass/micbridge-glass-icon.svg) · [dark lockup](../branding/glass/micbridge-lockup-dark.png) · [light lockup](../branding/glass/micbridge-lockup-light.png) · mark in [silver](../branding/glass/micbridge-glass-mark.svg), [black](../branding/glass/micbridge-mark-black.svg) and [white](../branding/glass/micbridge-mark-white.svg). Earlier hand-drawn and 3D IO marks remain in `branding/io-logo/` for reference. Existing interface illustrations are labelled design references, not installed-app screenshots. Capture genuine app screenshots and real audio for reviews.
 
 ## New voice preview
 

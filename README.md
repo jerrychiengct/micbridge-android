@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/micbridge-banner.png" alt="MicBridge — Live voice, clearly connected. On-device audio processing." width="100%" />
+  <img src="branding/glass/micbridge-lockup-dark.png" alt="MicBridge — live voice on your phone" width="100%" />
 </p>
 
 <p align="center">
@@ -20,6 +20,12 @@ Need to lead a lesson, run a workshop or give a small presentation? MicBridge tu
 Start with **Lecture** for spoken delivery, adjust your sound to suit your voice, or explore **17 original presets** for creative voice effects. MicBridge brings microphone selection, speaker selection, voice controls and live monitoring together in one clean interface.
 
 **[Download the free Android preview](dist/MicBridge-0.8.0-preview.apk)** · Android 8.0+ · No app account required · Audio processed on your phone
+
+## Coming next — black glass
+
+The IO mark has been rebuilt as clean geometry in silver on black glass, and the interface now uses glass panes, pill buttons and a floating tab bar. The Live screen is down to two panes. This is in the source; it is not in a released APK yet. See [Design](docs/DESIGN.md).
+
+![MicBridge black glass interface: Live, Muted, Effects and Light glass (Robolectric render, not a phone)](docs/assets/ui-glass-preview.png)
 
 ## New in 0.8.0 Preview — the IO interface
 

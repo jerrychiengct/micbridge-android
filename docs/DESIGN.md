@@ -1,3 +1,19 @@
+# Black glass interface (unreleased)
+
+Brief: make the mark and the app feel premium and less crowded, with black glass as the reference.
+
+- **Mark, simplified:** the IO idea stays (I = clip-on mic, O = speaker) but is reduced to geometry: a capsule with one port and the on-air light, a ring with one driver. No mesh dots, grille rings or hand wobble, so it holds up at 24 dp and on a launcher grid. Silver gradient on a black tile with a top sheen and a rim that catches light. Red is the only colour, as a 2.7-unit on-air dot.
+- **One geometry, every size:** `branding/glass/glass_io.py` writes the launcher vectors and brand SVGs; `GlassMark.java` draws the same numbers in the header and on Live.
+- **Glass, not cards:** panes are near-black with a fill that brightens toward the top and a 1 px rim that is brightest on the upper edge (`Glass.java`). The window has one faint light source at the top left. Primary actions are solid white pills; Mute now is a solid red pill; everything else is clear glass or a plain text link.
+- **Less on screen:** Live dropped from five sections to two panes (Devices; Session). Workspace, latency, gain and noise calibration share the Session pane. The large I/O letters next to the pickers, the device-help button and the "Made for speaking" card are gone from Live; the guidance moved to About and a text link. Tabs sit in one floating glass bar, with the chosen tab in a glass pill.
+- **Type:** a light display weight for the state word and page titles, medium for labels, small tracked capitals for section names. Level stays monospace.
+- **The route still carries the data:** the capsule is a glass tube that fills with the measured input level. The speaker ring lights only while live, with a thin halo tracing the held level (red on clipping). Muted draws one fine diagonal through the speaker.
+- **Themes:** Black glass (default for new installs), Graphite glass, Light glass and Follow system. Contrast checks in SessionThemeTest still pass for every theme.
+
+![Black glass interface rendered with Robolectric: Live, Muted, Effects, Light glass](assets/ui-glass-preview.png)
+
+Rendered with Robolectric native graphics (JVM, Android 14 framework), not on a phone. Device lists are empty and levels are injected for the render. Check phone sizes, large fonts, landscape and TalkBack on hardware.
+
 # 0.8.0 IO interface
 
 Designed with the antialgorithm method: name the default first, then build from facts of this app instead.

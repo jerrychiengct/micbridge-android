@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="tile" cx="0.32" cy="0.18" r="1.05">
+      <stop offset="0" stop-color="#2C2C31"/><stop offset="0.45" stop-color="#0E0E10"/><stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/><stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="36" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E4E4E8"/><stop offset="1" stop-color="#9C9CA4"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="ledglow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <clipPath id="clip"><rect width="108" height="108" rx="24.000"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="108" height="108" fill="url(#tile)"/>
+    <path d="M0,0 H108 V40 C80,50 28,50 0,40 Z" fill="url(#sheen)"/>
+    <path d="M30.000,43.500 a5.500,5.500 0 0,1 11.000,0 L41.000,64.500 a5.500,5.500 0 0,1 -11.000,0 Z M33.200,45.000 a2.300,2.300 0 1,1 4.600,0 a2.300,2.300 0 1,1 -4.600,0 Z M46.500,54.000 a16.000,16.000 0 1,1 32.000,0 a16.000,16.000 0 1,1 -32.000,0 Z M51.100,54.000 a11.400,11.400 0 1,1 22.800,0 a11.400,11.400 0 1,1 -22.800,0 Z M58.900,54.000 a3.600,3.600 0 1,1 7.200,0 a3.600,3.600 0 1,1 -7.200,0 Z" fill-rule="evenodd" fill="#FFFFFF" opacity="0.16" filter="url(#glow)"/>
+    <path d="M30.000,43.500 a5.500,5.500 0 0,1 11.000,0 L41.000,64.500 a5.500,5.500 0 0,1 -11.000,0 Z M33.200,45.000 a2.300,2.300 0 1,1 4.600,0 a2.300,2.300 0 1,1 -4.600,0 Z M46.500,54.000 a16.000,16.000 0 1,1 32.000,0 a16.000,16.000 0 1,1 -32.000,0 Z M51.100,54.000 a11.400,11.400 0 1,1 22.800,0 a11.400,11.400 0 1,1 -22.800,0 Z M58.900,54.000 a3.600,3.600 0 1,1 7.200,0 a3.600,3.600 0 1,1 -7.200,0 Z" fill-rule="evenodd" fill="url(#silver)"/>
+    <circle cx="35.5" cy="63.0" r="2.43" fill="#FF3B30" opacity="0.55" filter="url(#ledglow)"/>
+    <path d="M34.150,63.000 a1.350,1.350 0 1,1 2.700,0 a1.350,1.350 0 1,1 -2.700,0 Z" fill="#FF3B30"/>
+  </g>
+  <rect x="0.4" y="0.4" width="107.2" height="107.2" rx="23.600" fill="none" stroke="url(#rim)" stroke-width="0.8"/>
+</svg>
