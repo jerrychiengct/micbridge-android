@@ -10,6 +10,6 @@
 **Install:** download `MicBridge-0.9.0-preview.apk` below, Android 8.0+.
 **Upgrading from 0.8.0:** uninstall 0.8.0 Preview first. 0.9.0 is signed with a new preview key, so Android won't install it over 0.8.0, and saved settings reset.
 
-SHA-256 `ce21bff84f8f788fd4aa2478e511ba989c0bf420e7291a62170e35a3aa0194a4`
+SHA-256 `6b461269a4e35c7371e162131639dbf1288fd78cc020f7e6dd15325664a2a812`
 
 **Tested:** SDK 35 build, APK signature, and six digital test suites (audio, routing, session state, theme contrast). The interface was checked in Robolectric renders, **not yet on a phone**. Please report how it looks and sounds on your device.

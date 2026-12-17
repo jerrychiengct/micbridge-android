@@ -4,7 +4,7 @@
 
 ## Current 0.9.0 preview
 
-Download [MicBridge Preview 0.9.0](../dist/MicBridge-0.9.0-preview.apk) (SHA-256 `ce21bff84f8f788fd4aa2478e511ba989c0bf420e7291a62170e35a3aa0194a4`). It is signed with a new preview key, so **uninstall 0.8.0 Preview first**; its settings reset. Themes are now Follow system, Light glass, Graphite glass and Black glass (default). On Live, the Simple/Studio switch, gain, low latency and noise calibration are in the Session pane. Speaking tips moved to About. The rest of this guide still applies.
+Download [MicBridge Preview 0.9.0](../dist/MicBridge-0.9.0-preview.apk) (SHA-256 `6b461269a4e35c7371e162131639dbf1288fd78cc020f7e6dd15325664a2a812`). It is signed with a new preview key, so **uninstall 0.8.0 Preview first**; its settings reset. Themes are now Follow system, Light glass, Graphite glass and Black glass (default). On Live, the Simple/Studio switch, gain, low latency and noise calibration are in the Session pane. Speaking tips moved to About. The rest of this guide still applies.
 
 ## 0.8.0 preview
 

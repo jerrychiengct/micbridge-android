@@ -24,7 +24,7 @@
 
 MicBridge turns an Android phone and a compatible speaker into a live speech setup for lessons, workshops and small talks. Speak into the phone's microphone or a compatible external mic, and MicBridge sends your voice to the speaker you choose. Start with the **Lecture** preset for clear speech, or explore 17 original voices.
 
-**[Download MicBridge 0.9.0 Preview](dist/MicBridge-0.9.0-preview.apk)** · Android 8.0+ · free · no account · SHA-256 `ce21bff84f8f788fd4aa2478e511ba989c0bf420e7291a62170e35a3aa0194a4`
+**[Download MicBridge 0.9.0 Preview](dist/MicBridge-0.9.0-preview.apk)** · Android 8.0+ · free · no account · SHA-256 `6b461269a4e35c7371e162131639dbf1288fd78cc020f7e6dd15325664a2a812`
 
 > **Upgrading from 0.8.0?** 0.9.0 is signed with a new preview key. Uninstall 0.8.0 Preview first; its saved settings reset. [Why →](docs/BUILDING.md#preview-signing-and-identity)
 

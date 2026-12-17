@@ -116,14 +116,14 @@ public final class MainActivity extends Activity implements AudioSessionService.
         // dock: session status, the two actions, then a floating glass tab bar
         LinearLayout dock=vertical();dock.setPadding(dp(16),dp(4),dp(16),dp(10));
         status=text("Connect a microphone and speaker",12,SUB);status.setMaxLines(2);status.setPadding(dp(6),0,0,dp(2));status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);dock.addView(status);
-        LinearLayout actions=new LinearLayout(this);start=button("Start session",INK);icon(start,4,start.getCurrentTextColor(),false);enabled(start,false);mute=button("Unmute",PALE);icon(mute,6,INK,false);enabled(mute,false);
-        LinearLayout.LayoutParams a=new LinearLayout.LayoutParams(0,dp(54),1);a.setMargins(0,dp(4),dp(5),dp(10));actions.addView(start,a);
-        LinearLayout.LayoutParams b=new LinearLayout.LayoutParams(0,dp(54),1);b.setMargins(dp(5),dp(4),0,dp(10));actions.addView(mute,b);dock.addView(actions);
+        LinearLayout actions=new LinearLayout(this);actions.setBaselineAligned(false);start=button("Start session",INK);icon(start,4,start.getCurrentTextColor(),false);enabled(start,false);mute=button("Unmute",PALE);icon(mute,6,INK,false);enabled(mute,false);
+        start.setMinHeight(dp(54));mute.setMinHeight(dp(54));LinearLayout.LayoutParams a=new LinearLayout.LayoutParams(0,-1,1);a.setMargins(0,dp(4),dp(5),dp(10));actions.addView(start,a);
+        LinearLayout.LayoutParams b=new LinearLayout.LayoutParams(0,-1,1);b.setMargins(dp(5),dp(4),0,dp(10));actions.addView(mute,b);dock.addView(actions);
         start.setOnClickListener(v->{if(active)stopAudio("Session stopped");else startAudio();});
         mute.setOnClickListener(v->toggleMute());
-        LinearLayout nav=new LinearLayout(this);nav.setPadding(dp(5),dp(5),dp(5),dp(5));nav.setBackground(new Glass(palette,-1,dp(1)));
+        LinearLayout nav=new LinearLayout(this);nav.setBaselineAligned(false);nav.setPadding(dp(5),dp(5),dp(5),dp(5));nav.setBackground(new Glass(palette,-1,dp(1)));
         String[] labels={"Live","Effects","Speakers","About"};
-        for(int i=0;i<4;i++) { final int n=i;tabs[i]=button(labels[i],PAPER);tabs[i].setTextSize(14);tabs[i].setMinHeight(dp(44));tabs[i].setPadding(dp(4),0,dp(4),0);nav.addView(tabs[i],new LinearLayout.LayoutParams(0,dp(44),1));tabs[i].setOnClickListener(v->showPage(n)); }
+        for(int i=0;i<4;i++) { final int n=i;tabs[i]=button(labels[i],PAPER);tabs[i].setTextSize(14);tabs[i].setMinHeight(dp(44));tabs[i].setPadding(dp(4),dp(6),dp(4),dp(6));tabs[i].setMaxLines(1);tabs[i].setAutoSizeTextTypeUniformWithConfiguration(9,Math.round(14*getResources().getConfiguration().fontScale),1,android.util.TypedValue.COMPLEX_UNIT_SP);nav.addView(tabs[i],new LinearLayout.LayoutParams(0,-1,1));tabs[i].setOnClickListener(v->showPage(n)); }
         dock.addView(nav);root.addView(dock);showPage(Math.max(0,Math.min(3,prefs.getInt("page",0))));
     }
     private void showEffectPanel(boolean tune){presetPanel.setVisibility(tune?View.GONE:View.VISIBLE);tunePanel.setVisibility(tune?View.VISIBLE:View.GONE);choice(presetTab,!tune);choice(tuneTab,tune);}
@@ -148,7 +148,9 @@ public final class MainActivity extends Activity implements AudioSessionService.
         spinner.setBackground(new Glass(palette,dp(16),dp(1)));spinner.setMinimumHeight(dp(52));spinner.setPadding(dp(6),0,dp(6),0);spinner.setPopupBackgroundDrawable(new Glass(palette,dp(16),dp(1),PAPER));
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(12);parent.addView(spinner,lp);
     }
-    private Button link(LinearLayout parent,String label){Button l=button(label,PAPER);l.setTextSize(13);l.setTextColor(SUB);l.setMinHeight(dp(40));l.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);l.setPadding(dp(2),0,dp(2),0);parent.addView(l,new LinearLayout.LayoutParams(-2,dp(40)));return l;}
+    /** A segmented-control option: 40 dp minimum, growing with the system font size. */
+    private void segment(Button b){b.setMinHeight(dp(40));b.setPadding(dp(8),dp(6),dp(8),dp(6));}
+    private Button link(LinearLayout parent,String label){Button l=button(label,PAPER);l.setTextSize(13);l.setTextColor(SUB);l.setMinHeight(dp(40));l.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);l.setPadding(dp(2),dp(6),dp(2),dp(6));parent.addView(l,new LinearLayout.LayoutParams(-2,-2));return l;}
     private void buildLive(LinearLayout page) {
         // One question: is my voice reaching the speaker? A state word, the route drawn as the mark, two small lines.
         sessionBadge=heading("Ready",64);sessionBadge.setLineSpacing(0,0.82f);sessionBadge.setPadding(dp(4),dp(4),0,0);sessionBadge.setIncludeFontPadding(false);sessionBadge.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);page.addView(sessionBadge);
@@ -159,14 +161,14 @@ public final class MainActivity extends Activity implements AudioSessionService.
         input=new Spinner(this);input.setContentDescription("Choose microphone input");
         output=new Spinner(this);output.setContentDescription("Choose speaker output");
         endpoint(connections,"Microphone",input);endpoint(connections,"Speaker",output);connections.addView(connectionCount);
-        LinearLayout tools=new LinearLayout(this);LinearLayout.LayoutParams first=new LinearLayout.LayoutParams(0,dp(46),1);first.setMargins(0,dp(10),dp(5),0);LinearLayout.LayoutParams second=new LinearLayout.LayoutParams(0,dp(46),1);second.setMargins(dp(5),dp(10),0,0);
-        refresh=button("Refresh",BG);refresh.setTextSize(13);icon(refresh,7,INK,false);tools.addView(refresh,first);refresh.setOnClickListener(v->ensurePermissions());
-        Button pair=button("Pair speaker",BG);pair.setTextSize(13);icon(pair,8,INK,false);tools.addView(pair,second);pair.setOnClickListener(v->openExternal(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));connections.addView(tools);
+        LinearLayout tools=new LinearLayout(this);tools.setBaselineAligned(false);LinearLayout.LayoutParams first=new LinearLayout.LayoutParams(0,-1,1);first.setMargins(0,dp(10),dp(5),0);LinearLayout.LayoutParams second=new LinearLayout.LayoutParams(0,-1,1);second.setMargins(dp(5),dp(10),0,0);
+        refresh=button("Refresh",BG);refresh.setTextSize(13);refresh.setMinHeight(dp(46));icon(refresh,7,INK,false);tools.addView(refresh,first);refresh.setOnClickListener(v->ensurePermissions());
+        Button pair=button("Pair speaker",BG);pair.setTextSize(13);pair.setMinHeight(dp(46));icon(pair,8,INK,false);tools.addView(pair,second);pair.setOnClickListener(v->openExternal(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));connections.addView(tools);
         link(connections,"How devices are listed").setOnClickListener(v->details("Device selection","Only connected media routes appear here. Hands-free Bluetooth microphones and phone earpieces are excluded. Same-name ports are numbered; Bluetooth media and LE Audio are different routes. Android must verify your choice before Unmute. A disconnected selection is cleared, never replaced automatically."));
         // Session: workspace, latency, gain and noise calibration in one pane
         LinearLayout tuning=card(page);tuning.addView(eyebrow("Session"));
-        LinearLayout modes=new LinearLayout(this);modes.setPadding(dp(4),dp(4),dp(4),dp(4));modes.setBackground(new Glass(palette,-1,dp(1)));
-        for(String title:new String[]{"Simple","Studio"}){Button mode=button(title,BG);mode.setTextSize(14);modeButtons.add(mode);modes.addView(mode,new LinearLayout.LayoutParams(0,dp(40),1));mode.setOnClickListener(v->{studioMode=title.equals("Studio");prefs.edit().putBoolean("studioMode",studioMode).apply();applyWorkspace();});}
+        LinearLayout modes=new LinearLayout(this);modes.setBaselineAligned(false);modes.setPadding(dp(4),dp(4),dp(4),dp(4));modes.setBackground(new Glass(palette,-1,dp(1)));
+        for(String title:new String[]{"Simple","Studio"}){Button mode=button(title,BG);mode.setTextSize(14);segment(mode);modeButtons.add(mode);modes.addView(mode,new LinearLayout.LayoutParams(0,-1,1));mode.setOnClickListener(v->{studioMode=title.equals("Studio");prefs.edit().putBoolean("studioMode",studioMode).apply();applyWorkspace();});}
         LinearLayout.LayoutParams ml=new LinearLayout.LayoutParams(-1,-2);ml.bottomMargin=dp(6);tuning.addView(modes,ml);
         fast=toggle("Low latency mode");fast.setChecked(true);tuning.addView(fast);fast.setOnCheckedChangeListener((b,on)->engine.setPreferFast(on));
         gain=new Slider(tuning,"Microphone gain",290,90,p->String.format(Locale.UK,"%.1f×",0.1f+p/100f));gain.setOnChange(()->engine.setGain(0.1f+gain.value()/100f));
@@ -181,7 +183,7 @@ public final class MainActivity extends Activity implements AudioSessionService.
         pageTitle(page,"Effects","Every voice. One collection.");
         LinearLayout choices=card(page);choices.addView(eyebrow("Current sound"));presetName=heading("Natural",36);presetName.setLineSpacing(0,0.88f);choices.addView(presetName);TextView blurb=text("17 original voices for speaking and performance.",13,SUB);blurb.setPadding(0,dp(2),0,dp(12));choices.addView(blurb);
         LinearLayout filters=new LinearLayout(this);final String[] category={"All"};final String[] query={""};
-        LinearLayout effectNavigation=new LinearLayout(this);effectNavigation.setPadding(dp(4),dp(4),dp(4),dp(4));effectNavigation.setBackground(new Glass(palette,-1,dp(1)));presetTab=button("Presets · 17",BG);tuneTab=button("Sound controls",BG);effectNavigation.addView(presetTab,new LinearLayout.LayoutParams(0,dp(40),1));effectNavigation.addView(tuneTab,new LinearLayout.LayoutParams(0,dp(40),1));LinearLayout.LayoutParams en=new LinearLayout.LayoutParams(-1,-2);en.bottomMargin=dp(12);choices.addView(effectNavigation,en);
+        LinearLayout effectNavigation=new LinearLayout(this);effectNavigation.setBaselineAligned(false);effectNavigation.setPadding(dp(4),dp(4),dp(4),dp(4));effectNavigation.setBackground(new Glass(palette,-1,dp(1)));presetTab=button("Presets · 17",BG);tuneTab=button("Sound controls",BG);segment(presetTab);segment(tuneTab);effectNavigation.addView(presetTab,new LinearLayout.LayoutParams(0,-1,1));effectNavigation.addView(tuneTab,new LinearLayout.LayoutParams(0,-1,1));LinearLayout.LayoutParams en=new LinearLayout.LayoutParams(-1,-2);en.bottomMargin=dp(12);choices.addView(effectNavigation,en);
         presetPanel=vertical();choices.addView(presetPanel);tunePanel=vertical();page.addView(tunePanel);
         presetTab.setOnClickListener(v->showEffectPanel(false));tuneTab.setOnClickListener(v->{studioMode=true;prefs.edit().putBoolean("studioMode",true).apply();applyWorkspace();showEffectPanel(true);});
         EditText search=new EditText(this);search.setSingleLine(true);search.setTextSize(14);search.setTextColor(INK);search.setHintTextColor(SUB);search.setHint("Search voice presets");search.setPadding(dp(14),dp(8),dp(14),dp(8));search.setBackground(outline());presetPanel.addView(search,new LinearLayout.LayoutParams(-1,dp(52)));
