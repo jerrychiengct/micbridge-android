@@ -82,96 +82,114 @@ else:                             # piano-black logo on white
 
 # ---------- layout ----------
 H = 4.0              # cap height of both letters
-I_W = 1.0            # mic head diameter
+I_W = 1.25           # mic transmitter width
 GAP = 0.75
 O_R = H / 2
 total = I_W + GAP + 2 * O_R
 I_X = -total / 2 + I_W / 2
 O_X = total / 2 - O_R
 
-# ===================== I : microphone =====================
-head_r = 0.5
-head_bottom = 0.55
-head_top = H / 2
-cyl_h = head_top - head_r - head_bottom   # straight part of the capsule
+# ===================== I : wireless clip-on mic transmitter =====================
+BW, BD = I_W, 0.72          # body width / depth
+hole = mat("Hole", (0.0, 0.0, 0.0), 0.9)
+led = bpy.data.materials.new("LED")
+led.use_nodes = True
+lp = led.node_tree.nodes["Principled BSDF"]
+lp.inputs["Base Color"].default_value = (1, 1, 1, 1)
+lp.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+lp.inputs["Emission Strength"].default_value = 6.0
 
-# one seamless capsule: a sphere whose lower half is stretched down
-bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=head_r,
-                                     location=(I_X, 0, head_bottom + cyl_h))
-head = bpy.context.object
-bm = bmesh.new(); bm.from_mesh(head.data)
-for v in bm.verts:
-    if v.co.z < -1e-4:
-        xy = Vector((v.co.x, v.co.y))
-        if v.co.z < -head_r + 1e-4 or xy.length < 1e-6:
-            v.co = Vector((0, 0, -cyl_h))
-        elif v.co.z > -0.2 * head_r:          # first ring under the equator -> bottom rim
-            xy = xy.normalized() * head_r
-            v.co = Vector((xy.x, xy.y, -cyl_h))
-        else:
-            v.co = Vector((0, 0, -cyl_h))
-bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5)
-bm.to_mesh(head.data); bm.free()
-head.name = "Mic_Head"
-
-# grille grooves: rings following the capsule silhouette
-cut_objs = []
-z = head_bottom + 0.12
-step = 0.13
-while z < head_top - 0.06:
-    zc = head_bottom + cyl_h
-    if z <= zc:
-        r = head_r
-    else:
-        dz = z - zc
-        r = math.sqrt(max(head_r ** 2 - dz ** 2, 0.0))
-    if r < 0.12:
-        break
-    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.03,
-                                     major_segments=96, minor_segments=12,
-                                     location=(I_X, 0, z))
-    cut_objs.append(bpy.context.object)
-    z += step
-grooves = join(cut_objs)
-boolean(head, grooves)
-assign(head, body)
-smooth(head, 40)
-
-# collar band (accent)
-bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=head_r * 0.94, depth=0.16,
-                                    location=(I_X, 0, head_bottom - 0.08))
-band = bpy.context.object
-band.name = "Mic_Band"
-bevel(band, 0.03, 3)
-assign(band, accent)
-smooth(band)
-
-# handle: tapered body with rounded foot
-bpy.ops.mesh.primitive_cone_add(vertices=96, radius1=0.30, radius2=0.40,
-                                depth=(head_bottom - 0.16) - (-H / 2),
-                                location=(I_X, 0, ((head_bottom - 0.16) + (-H / 2)) / 2))
-handle = bpy.context.object
-handle.name = "Mic_Handle"
-bevel(handle, 0.09, 6)
-assign(handle, body)
-smooth(handle, 40)
-
-# switch slot on the handle
-bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, -0.36, -0.35))
-slot = bpy.context.object
-slot.scale = (0.11, 0.2, 0.42)
-bevel(slot, 0.05, 6, limit=60)
-bpy.context.view_layer.objects.active = slot
+# body: one tall rounded slab
+bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, 0, 0))
+mic = bpy.context.object
+mic.name = "Mic_Body"
+mic.scale = (BW, BD, H)
+apply_rot(mic)
+bevel(mic, 0.3, 12, limit=30)
+bpy.context.view_layer.objects.active = mic
 bpy.ops.object.modifier_apply(modifier="bev")
-apply_rot(slot)
-boolean(handle, slot)
-bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, -0.33, -0.25))
-knob = bpy.context.object
-knob.scale = (0.07, 0.1, 0.14)
-bevel(knob, 0.03, 4, limit=60)
-assign(knob, accent)
-knob.name = "Mic_Switch"
+
+front = -BD / 2
+port_z = H / 2 - 0.72
+port_r = 0.4
+# recess for the mic port
+bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=port_r, depth=0.12,
+                                    location=(I_X, front, port_z), rotation=(math.pi / 2, 0, 0))
+boolean(mic, bpy.context.object)
+assign(mic, body)
+smooth(mic, 35)
+
+# mesh disc + perforation grid
+bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=port_r, depth=0.02,
+                                    location=(I_X, front + 0.05, port_z), rotation=(math.pi / 2, 0, 0))
+mesh_disc = bpy.context.object
+mesh_disc.name = "Mic_Mesh"
+assign(mesh_disc, satin)
+holes = []
+sp = 0.072
+n = int(port_r / sp) + 1
+for ix in range(-n, n + 1):
+    for iz in range(-n, n + 1):
+        x = ix * sp + (sp / 2 if iz % 2 else 0)
+        zz = iz * sp * 0.866
+        if math.hypot(x, zz) < port_r - 0.07:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.022, depth=0.02,
+                                                location=(I_X + x, front + 0.035, port_z + zz),
+                                                rotation=(math.pi / 2, 0, 0))
+            holes.append(bpy.context.object)
+hg = join(holes)
+hg.name = "Mic_Holes"
+assign(hg, hole)
+
+# polished bezel around the port
+bpy.ops.mesh.primitive_torus_add(major_radius=port_r, minor_radius=0.035,
+                                 major_segments=128, minor_segments=16,
+                                 location=(I_X, front + 0.01, port_z), rotation=(math.pi / 2, 0, 0))
+bez = bpy.context.object
+bez.name = "Mic_Bezel"
+assign(bez, accent)
+smooth(bez, 80)
+
+# status light (small pill)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, front + 0.005, port_z - 0.78))
+pill = bpy.context.object
+pill.scale = (0.26, 0.04, 0.06)
+apply_rot(pill)
+bevel(pill, 0.029, 6, limit=60)
+pill.name = "Mic_LED"
+assign(pill, led)
+
+# side power button (right edge)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X + BW / 2 - 0.01, 0, port_z - 0.9))
+btn = bpy.context.object
+btn.scale = (0.08, 0.26, 0.42)
+apply_rot(btn)
+bevel(btn, 0.035, 5, limit=60)
+btn.name = "Mic_Button"
+assign(btn, accent)
+
+# fine accent seam near the base (lanyard / charging contact band)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, front + 0.004, -H / 2 + 0.55))
+seam = bpy.context.object
+seam.scale = (BW - 0.5, 0.02, 0.035)
+apply_rot(seam)
+bevel(seam, 0.015, 4, limit=60)
+seam.name = "Mic_Seam"
+assign(seam, accent)
+
+# magnetic clip: lip over the top edge + plate down the back
+bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, BD / 2 - 0.12, H / 2 + 0.03))
+lip = bpy.context.object
+lip.scale = (BW * 0.62, 0.42, 0.1)
+apply_rot(lip)
+bpy.ops.mesh.primitive_cube_add(size=1, location=(I_X, BD / 2 + 0.06, H / 2 - 1.0))
+plate = bpy.context.object
+plate.scale = (BW * 0.62, 0.1, 2.05)
+apply_rot(plate)
+clipo = join([lip, plate])
+bevel(clipo, 0.045, 6, limit=60)
+clipo.name = "Mic_Clip"
+assign(clipo, accent)
 
 # ===================== O : portable speaker =====================
 DEPTH = 0.8
