@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="dist/MicBridge-0.8.0-preview.apk"><strong>Download 0.8.0 Preview</strong></a> ·
+  <a href="dist/MicBridge-0.9.0-preview.apk"><strong>Download 0.9.0 Preview</strong></a> ·
   <a href="mailto:jerrychiengchintung@gmail.com?subject=MicBridge%20beta%20feedback%20and%20requests">Send feedback</a> ·
   <a href="docs/INSTALLATION.md">Get started</a> ·
   <a href="VOICE_PRESETS.md">Voice presets</a> ·
@@ -19,11 +19,15 @@ Need to lead a lesson, run a workshop or give a small presentation? MicBridge tu
 
 Start with **Lecture** for spoken delivery, adjust your sound to suit your voice, or explore **17 original presets** for creative voice effects. MicBridge brings microphone selection, speaker selection, voice controls and live monitoring together in one clean interface.
 
-**[Download the free Android preview](dist/MicBridge-0.8.0-preview.apk)** · Android 8.0+ · No app account required · Audio processed on your phone
+**[Download the free Android preview](dist/MicBridge-0.9.0-preview.apk)** · Android 8.0+ · No app account required · Audio processed on your phone
 
-## Coming next — black glass
+## New in 0.9.0 Preview — black glass
 
-The IO mark has been rebuilt as clean geometry in silver on black glass, and the interface now uses glass panes, pill buttons and a floating tab bar. The Live screen is down to two panes. This is in the source; it is not in a released APK yet. See [Design](docs/DESIGN.md).
+**[Download MicBridge Preview 0.9.0](dist/MicBridge-0.9.0-preview.apk)** · Android 8.0+ · SHA-256 `ce21bff84f8f788fd4aa2478e511ba989c0bf420e7291a62170e35a3aa0194a4`
+
+The IO mark has been rebuilt as clean geometry in silver on black glass: a mic capsule with a red on-air light, and a speaker ring. The interface now uses glass panes, pill buttons and a floating tab bar, and the Live screen is down to two panes (Devices and Session). Black glass is the default theme; Light glass, Graphite glass and Follow system are in the theme menu. See [Design](docs/DESIGN.md).
+
+**Install note:** 0.9.0 is signed with a new preview key, because the 0.8.0 signing key was not available for this build. Uninstall 0.8.0 Preview first; its saved settings will reset. Audio processing is unchanged from 0.8.0.
 
 ![MicBridge black glass interface: Live, Muted, Effects and Light glass (Robolectric render, not a phone)](docs/assets/ui-glass-preview.png)
 
@@ -165,9 +169,9 @@ The input and output selectors now use one Android device snapshot, remove repea
 
 | Check | Current status |
 | --- | --- |
-| Android SDK 35 compilation / APK signature | Verified for 0.8.0 Preview |
+| Android SDK 35 compilation / APK signature | Verified for 0.9.0 Preview |
 | Digital audio and format-negotiation tests | Passed; scope documented in [Testing](docs/TESTING.md) |
-| Upgrade signing | 0.8.0 uses a new preview certificate; uninstall 0.7.0 Preview first. Separate from 0.5.x |
+| Upgrade signing | 0.9.0 uses a new preview certificate; uninstall 0.8.0 Preview first. Separate from 0.5.x |
 | Physical microphone / speaker combinations | Awaiting documented hardware test results |
 | End-to-end acoustic latency | Not yet measured on a physical setup |
 | Screen-lock operation | Implemented through a foreground service; real-device verification still needed |
