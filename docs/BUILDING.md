@@ -31,7 +31,7 @@ MICBRIDGE_TOOLS="$ANDROID_HOME/build-tools/35.0.0" \
 ./build-apk.sh
 ```
 
-Output: `dist/MicBridge-0.7.0-preview.apk`. If no JDK compiler is available, `MICBRIDGE_ECJ` can point to an Eclipse ECJ JAR. Keep the locally generated signing key for consistent updates. Signing keys, SDK paths and build directories are excluded from git.
+Output: `dist/MicBridge-0.8.0-preview.apk`. If no JDK compiler is available, `MICBRIDGE_ECJ` can point to an Eclipse ECJ JAR. Keep the locally generated signing key for consistent updates. Signing keys, SDK paths and build directories are excluded from git.
 
 ## Digital tests
 
@@ -67,6 +67,6 @@ Class filenames after the first row are relative to `app/src/main/java/com/jerry
 
 ## Preview signing and identity
 
-Current source builds `com.jerry.micbridge.preview`, labelled **MicBridge Preview**, version 0.7.0-preview (code 10). It installs alongside the earlier beta and uses separate preferences. The earlier certificate could not be recovered. Keep the newly generated preview signing key privately for consistent future preview upgrades. Never commit keys or backup archives. This is a test certificate, not a production release credential.
+Current source builds `com.jerry.micbridge.preview`, labelled **MicBridge Preview**, version 0.8.0-preview (code 11). 0.8.0 was signed with a newly generated preview key because the 0.7.0 key was not available in the build environment; re-signing the same APK with the 0.7.0 key restores in-place updates. It installs alongside the earlier beta and uses separate preferences. The earlier certificate could not be recovered. Keep the newly generated preview signing key privately for consistent future preview upgrades. Never commit keys or backup archives. This is a test certificate, not a production release credential.
 
-The UI now uses ThemePalette, a searchable Effects library and Simple/Studio controls. AudioSessionService owns background audio, AudioSessionClient connects the Activity, and SessionState defines session transitions. The manifest declares foreground microphone/media-playback service types, wake-lock and notification permissions. See [Background audio](BACKGROUND_AUDIO.md) for Android references and device validation.
+The launcher foreground and monochrome vectors are generated from `branding/io-logo/handdrawn/io_handdrawn.py` by `branding/io-logo/handdrawn/io_icon_vector.py`. RouteView draws the live route with the brush geometry in Ink.java. The UI now uses ThemePalette, a searchable Effects library and Simple/Studio controls. AudioSessionService owns background audio, AudioSessionClient connects the Activity, and SessionState defines session transitions. The manifest declares foreground microphone/media-playback service types, wake-lock and notification permissions. See [Background audio](BACKGROUND_AUDIO.md) for Android references and device validation.

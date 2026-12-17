@@ -2,7 +2,11 @@
 
 [← Project overview](../README.md)
 
-## Current 0.7.0 Studio preview
+## Current 0.8.0 preview
+
+Download [MicBridge Preview 0.8.0](../dist/MicBridge-0.8.0-preview.apk) (SHA-256 `9f04b0e0737f5774361ec974277307285047583c908720ad60bc3bd992cf516f`). It is signed with a new preview key, so **uninstall 0.7.0 Preview first**; its settings reset. Theme choices are now Follow system, Ink on paper, Graphite and Stage black. The rest of this guide still applies.
+
+## 0.7.0 Studio preview
 
 Download [MicBridge Preview 0.7.0](../dist/MicBridge-0.7.0-preview.apk), choose **Download raw file** and open the APK on Android 8+. This updates 0.6.0 Preview using the same package and signing certificate. It remains separate from the older 0.5.x app.
 

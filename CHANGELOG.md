@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 Preview — 17 December 2026
+
+- New launcher icon: the hand-drawn IO mark (I = clip-on wireless mic, O = portable speaker) as an adaptive icon with a themed monochrome layer. New clip-on mic notification icon.
+- Live screen redesigned around the mark: the route view replaces the bar meter. The mic mesh fills with the measured input level, sound rings print beside the speaker only while live, and a brush stroke crosses the route out while muted or checking. A large state word shows Ready, Checking, Muted, Calibrating, Live or Stopping.
+- Microphone and speaker pickers are captioned by large I and O letters.
+- Black-and-white ink palettes (Follow system, Ink on paper, Graphite, Stage black), with red reserved for the Live state and clipping. Condensed poster headings; brush rules replace boxed cards; brush-ink underlines mark the selected tab, mode, filter and panel; the selected preset is printed solid.
+- Contrast suite extended to the live action and live word; all six suites pass. Verified on an Android 11 emulator: install, launch, device selection, session start, muted and live states, theme switch.
+- Signed with a new preview certificate (the 0.7.0 key was not available): uninstall 0.7.0 Preview before installing. Version code 11. Real-voice level rendering, phone screens, large fonts and TalkBack remain to be checked on hardware.
+
 ## 0.7.0 Preview — 1 November 2026
 
 - Moved all 17 presets into a searchable Effects library with Speech/Character filters and separate Presets/Sound controls panels.

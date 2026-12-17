@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="dist/MicBridge-0.7.0-preview.apk"><strong>Download 0.7.0 Preview</strong></a> ·
+  <a href="dist/MicBridge-0.8.0-preview.apk"><strong>Download 0.8.0 Preview</strong></a> ·
   <a href="mailto:jerrychiengchintung@gmail.com?subject=MicBridge%20beta%20feedback%20and%20requests">Send feedback</a> ·
   <a href="docs/INSTALLATION.md">Get started</a> ·
   <a href="VOICE_PRESETS.md">Voice presets</a> ·
@@ -19,9 +19,23 @@ Need to lead a lesson, run a workshop or give a small presentation? MicBridge tu
 
 Start with **Lecture** for spoken delivery, adjust your sound to suit your voice, or explore **17 original presets** for creative voice effects. MicBridge brings microphone selection, speaker selection, voice controls and live monitoring together in one clean interface.
 
-**[Download the free Android preview](dist/MicBridge-0.7.0-preview.apk)** · Android 8.0+ · No app account required · Audio processed on your phone
+**[Download the free Android preview](dist/MicBridge-0.8.0-preview.apk)** · Android 8.0+ · No app account required · Audio processed on your phone
 
-## New in 0.7.0 Preview — Studio upgrade
+## New in 0.8.0 Preview — the IO interface
+
+**[Download MicBridge Preview 0.8.0](dist/MicBridge-0.8.0-preview.apk)** · Android 8.0+ · SHA-256 `9f04b0e0737f5774361ec974277307285047583c908720ad60bc3bd992cf516f`
+
+The new launcher icon is the hand-drawn IO mark: **I** is a clip-on wireless mic, **O** is a portable speaker. The Live screen is now that same mark, drawn as your audio route. A large state word (Ready, Muted, Live) tells you where you stand. The mic's mesh fills with your real input level, and ink rings print beside the speaker only while your voice is live. While muted, a brush stroke crosses out the route. The microphone picker sits under a big I and the speaker picker under a big O.
+
+The app is black and white like the mark. Red appears only for the on-air Live state and input clipping. Selected tabs, modes and filters are underlined in brush ink, and the chosen preset is printed solid. Themes are Follow system, Ink on paper, Graphite and Stage black.
+
+![MicBridge 0.8.0 on an Android 11 emulator: Live, Muted in Stage black, Effects](docs/assets/ui-0.8.0-emulator.png)
+
+*Screenshots from an Android 11 emulator, not a phone. The emulator microphone was silent, so the level-driven ink is not shown.*
+
+**Install note:** this APK is signed with a new preview key, because the 0.7.0 signing key was not available for this build. Android will not install it over 0.7.0 Preview. Uninstall 0.7.0 Preview first; its saved settings will reset. Audio processing is unchanged from 0.7.0.
+
+## 0.7.0 Preview — Studio upgrade
 
 **[Download MicBridge Preview 0.7.0](dist/MicBridge-0.7.0-preview.apk)** · Android 8.0+ · [Screen-lock setup and testing](docs/BACKGROUND_AUDIO.md)
 
@@ -145,9 +159,9 @@ The input and output selectors now use one Android device snapshot, remove repea
 
 | Check | Current status |
 | --- | --- |
-| Android SDK 35 compilation / APK signature | Verified for 0.7.0 Preview |
+| Android SDK 35 compilation / APK signature | Verified for 0.8.0 Preview |
 | Digital audio and format-negotiation tests | Passed; scope documented in [Testing](docs/TESTING.md) |
-| Upgrade signing | Same preview certificate as 0.6.0; separate from 0.5.x |
+| Upgrade signing | 0.8.0 uses a new preview certificate; uninstall 0.7.0 Preview first. Separate from 0.5.x |
 | Physical microphone / speaker combinations | Awaiting documented hardware test results |
 | End-to-end acoustic latency | Not yet measured on a physical setup |
 | Screen-lock operation | Implemented through a foreground service; real-device verification still needed |

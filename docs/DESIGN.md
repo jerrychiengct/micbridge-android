@@ -1,3 +1,19 @@
+# 0.8.0 IO interface
+
+Designed with the antialgorithm method: name the default first, then build from facts of this app instead.
+
+- **Default avoided:** dark rounded cards, one mint accent, an icon tab bar and a generic level waveform.
+- **Layout from the subject:** the Live screen answers one question, "is my voice reaching the speaker?" It does this by drawing the route as the brand mark: I (the mic) to O (the speaker). The pickers are captioned by the same letters.
+- **The method carries the data:** brush ink. Dry hairline means off; full ink means on. The mic mesh fills from the bottom with the measured peak. Up to three rings print beside the speaker as the level passes thresholds, only while Live. A brush stroke crosses out the route while muted, checking or calibrating. Selected tabs, modes, filters and panels get a brush underline; the chosen preset is printed solid.
+- **Type and colour:** a condensed poster word for the state next to small monospace level data. Black and white like the mark; red only for Live (word, mic status light, Mute now) and clipping (speaker rim).
+- **Working parts stay plain:** pickers, buttons, switches and sliders are standard Android controls with hairline or solid shapes. Ink sits around them, never on them.
+
+Strokes are generated in code (Ink.java) from fixed seeds, so each shape keeps the same hand between frames instead of shimmering. Contrast for text, actions and the live state is checked in SessionThemeTest.
+
+![0.8.0 on an Android 11 emulator](assets/ui-0.8.0-emulator.png)
+
+Screenshots come from an Android 11 emulator with a silent microphone. Phone sizes, large fonts, landscape and TalkBack still need checking on hardware.
+
 # 0.7.0 Studio interface
 
 An original native Android design with restrained surfaces, grouped rounded cards, mint accents and a persistent session dock. It draws on familiar premium audio/settings interaction patterns without copying a product's assets or introducing a paid tier.

@@ -33,7 +33,7 @@ public final class MainActivity extends Activity implements AudioSessionService.
     private Button start,mute,refresh,calibrate; private final Button[] tabs=new Button[4], presets=new Button[VoicePresets.TITLES.length];
     private TextView status,route,level,connectionCount,presetName,fxSummary,audioHealth,calibrationStatus,sessionBadge;
     private LinearLayout creativeBody,presetPanel,tunePanel;private Button creativeToggle,presetTab,tuneTab;
-    private MeterView meter;
+    private RouteView meter;private long inkSeed=31;
     private final LinearLayout[] pages=new LinearLayout[4]; private LinearLayout catalogCards;
     private ScrollView scroll; private Switch bypass,clarity,speech,autoLevel,fast;
     private Slider gain,pitch,tone,bass,mid,treble,growl,robot,echo,delay,noise,deEss,metal;
@@ -65,22 +65,27 @@ public final class MainActivity extends Activity implements AudioSessionService.
     private TextView text(String s,int size,int color) {
         TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setFontFeatureSettings("kern");t.setLineSpacing(dp(2),1f);t.setPadding(0,dp(4),0,dp(4));return t;
     }
-    private TextView heading(String s,int size) { TextView t=text(s,size,INK);t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));t.setLetterSpacing(-0.025f);return t; }
+    private TextView heading(String s,int size) { TextView t=text(s,size,INK);t.setTypeface(Typeface.create("sans-serif-condensed",Typeface.BOLD));t.setLetterSpacing(-0.01f);return t; }
     private GradientDrawable shape(int color,int radius) { GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d; }
     private LinearLayout vertical() { LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l; }
     private LinearLayout card(LinearLayout parent) {
-        LinearLayout l=vertical();l.setPadding(dp(20),dp(20),dp(20),dp(20));GradientDrawable panel=shape(PAPER,24);panel.setStroke(dp(1),palette.border);l.setBackground(panel);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(16);parent.addView(l,p);return l;
+        LinearLayout l=vertical();l.setPadding(dp(2),dp(4),dp(2),dp(14));
+        View rule=new View(this);rule.setBackground(new InkLine(INK,dp(3),0,inkSeed++,true));rule.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);l.addView(rule,new LinearLayout.LayoutParams(-1,dp(12)));
+        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(10);parent.addView(l,p);return l;
     }
-    private void surface(View view,int color,int radius){view.setBackground(new RippleDrawable(ColorStateList.valueOf((TEAL&0x00FFFFFF)|0x22000000),shape(color,radius),shape(Color.WHITE,radius)));}
+    private void surface(View view,int color,int radius){int r=Math.min(radius,6);GradientDrawable fill=shape(color==BG||color==PAPER?Color.TRANSPARENT:color,r);if(color==BG||color==PAPER)fill.setStroke(dp(1),palette.border);view.setBackground(new RippleDrawable(ColorStateList.valueOf((TEAL&0x00FFFFFF)|0x22000000),fill,shape(Color.WHITE,r)));}
+    /** Selection is shown by inking: a brush rule under the chosen option, plain text for the rest. */
+    private GradientDrawable outline(){GradientDrawable box=shape(Color.TRANSPARENT,6);box.setStroke(dp(1),palette.border);return box;}
+    private void choice(Button b,boolean selected){Object tag=b.getTag();long seed=tag instanceof Long?(Long)tag:inkSeed++;b.setTag(seed);b.setBackground(new RippleDrawable(ColorStateList.valueOf((TEAL&0x00FFFFFF)|0x22000000),selected?new InkLine(INK,dp(4),dp(12),seed,false):null,shape(Color.WHITE,6)));b.setTextColor(selected?INK:SUB);b.setTypeface(Typeface.create("sans-serif-condensed",selected?Typeface.BOLD:Typeface.NORMAL));b.setSelected(selected);}
+    private void stage(String word,int routeState){sessionBadge.setText(word);sessionBadge.setTextColor(routeState==RouteView.LIVE?palette.warning:INK);meter.setState(routeState);}
     private Button button(String label,int color) {
         Button b=new Button(this);b.setText(label);b.setTextSize(14);b.setAllCaps(false);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
         b.setTextColor(palette.buttonText(color));surface(b,color,16);b.setMinWidth(0);b.setMinimumWidth(0);
         b.setMinHeight(dp(52));b.setPadding(dp(12),dp(10),dp(12),dp(10));b.setStateListAnimator(null);return b;
     }
     private void icon(Button button,int kind,int color,boolean above){StudioIcon drawable=new StudioIcon(kind,color);drawable.setBounds(0,0,dp(above?22:18),dp(above?22:18));button.setCompoundDrawablePadding(dp(above?5:8));button.setCompoundDrawables(above?null:drawable,above?drawable:null,null,null);}
-    private void pageTitle(LinearLayout page,String title,String subtitle){TextView h=heading(title,32);h.setPadding(dp(2),dp(6),0,dp(2));page.addView(h);TextView detail=text(subtitle,14,SUB);detail.setPadding(dp(2),0,0,dp(20));page.addView(detail);}
-    private Switch toggle(String title){Switch control=new Switch(this);control.setText(title);control.setTextSize(14);control.setTextColor(INK);control.setPadding(0,dp(12),0,dp(12));control.setMinHeight(dp(52));control.setSwitchPadding(dp(12));ColorStateList track=new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{TEAL,palette.border});control.setTrackTintList(track);control.setThumbTintList(ColorStateList.valueOf(Color.WHITE));return control;}
+    private void pageTitle(LinearLayout page,String title,String subtitle){TextView h=heading(title,44);h.setLineSpacing(0,0.9f);h.setPadding(dp(2),dp(8),0,0);page.addView(h);TextView detail=text(subtitle,14,SUB);detail.setPadding(dp(2),0,0,dp(14));page.addView(detail);}
+    private Switch toggle(String title){Switch control=new Switch(this);control.setText(title);control.setTextSize(14);control.setTextColor(INK);control.setPadding(0,dp(12),0,dp(12));control.setMinHeight(dp(52));control.setSwitchPadding(dp(12));ColorStateList track=new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{TEAL,palette.border});control.setTrackTintList(track);control.setThumbTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{BG,SUB}));return control;}
     private void divider(LinearLayout parent){View line=new View(this);line.setBackgroundColor(palette.border);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.setMargins(0,dp(10),0,dp(10));parent.addView(line,lp);}
     private void details(String title,String body){new AlertDialog.Builder(this).setTitle(title).setMessage(body).setPositiveButton("Done",null).show();}
     private void creativeExpanded(boolean expanded){creativeBody.setVisibility(expanded?View.VISIBLE:View.GONE);creativeToggle.setText(expanded?"Creative effects   −":"Creative effects   +");creativeToggle.setContentDescription(expanded?"Collapse creative effects":"Expand creative effects");}
@@ -95,10 +100,10 @@ public final class MainActivity extends Activity implements AudioSessionService.
             root.setPadding(left,top,right,bottom);return insets;
         });
         LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);header.setPadding(dp(22),dp(12),dp(22),dp(8));
-        ImageView logo=new ImageView(this);logo.setImageResource(R.mipmap.ic_launcher);logo.setContentDescription("MicBridge logo");LinearLayout.LayoutParams logoSize=new LinearLayout.LayoutParams(dp(30),dp(30));logoSize.rightMargin=dp(12);header.addView(logo,logoSize);
-        LinearLayout brand=vertical();brand.addView(heading("MicBridge",19));header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
-        Button theme=button("",BG);icon(theme,10,TEAL,false);theme.setContentDescription("Choose app theme");header.addView(theme,new LinearLayout.LayoutParams(dp(48),dp(48)));theme.setOnClickListener(v->chooseTheme());
-        TextView beta=text("STUDIO",9,TEAL);beta.setTypeface(Typeface.DEFAULT,Typeface.BOLD);beta.setPadding(dp(12),dp(8),dp(12),dp(8));beta.setBackground(shape(PALE,30));header.addView(beta);root.addView(header);
+        ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.ic_launcher_foreground);logo.setColorFilter(INK);logo.setScaleType(ImageView.ScaleType.CENTER_CROP);logo.setContentDescription("MicBridge logo");LinearLayout.LayoutParams logoSize=new LinearLayout.LayoutParams(dp(64),dp(44));logoSize.leftMargin=-dp(12);logoSize.rightMargin=dp(2);header.addView(logo,logoSize);
+        LinearLayout brand=vertical();brand.addView(heading("MicBridge",22));header.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
+        Button theme=button("",BG);choice(theme,false);icon(theme,10,INK,false);theme.setContentDescription("Choose app theme");header.addView(theme,new LinearLayout.LayoutParams(dp(48),dp(48)));theme.setOnClickListener(v->chooseTheme());
+        root.addView(header);
         scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setClipToPadding(false);scroll.setPadding(dp(20),dp(2),dp(20),dp(8));
         LinearLayout content=vertical();scroll.addView(content);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         for(int i=0;i<4;i++) { pages[i]=vertical();content.addView(pages[i]); }
@@ -112,13 +117,13 @@ public final class MainActivity extends Activity implements AudioSessionService.
         mute.setOnClickListener(v->toggleMute());
         divider(dock);LinearLayout nav=new LinearLayout(this);
         String[] labels={"Live","Effects","Speakers","About"};
-        for(int i=0;i<4;i++) { final int n=i;tabs[i]=button(labels[i],PAPER);tabs[i].setTextSize(10);tabs[i].setMinHeight(dp(62));tabs[i].setPadding(dp(4),dp(8),dp(4),dp(8));icon(tabs[i],i,SUB,true);nav.addView(tabs[i],new LinearLayout.LayoutParams(0,-2,1));tabs[i].setOnClickListener(v->showPage(n)); }
+        for(int i=0;i<4;i++) { final int n=i;tabs[i]=button(labels[i],PAPER);tabs[i].setTextSize(15);tabs[i].setMinHeight(dp(56));tabs[i].setPadding(dp(4),dp(6),dp(4),dp(10));nav.addView(tabs[i],new LinearLayout.LayoutParams(0,-2,1));tabs[i].setOnClickListener(v->showPage(n)); }
         dock.addView(nav);root.addView(dock);showPage(Math.max(0,Math.min(3,prefs.getInt("page",0))));
     }
-    private void showEffectPanel(boolean tune){presetPanel.setVisibility(tune?View.GONE:View.VISIBLE);tunePanel.setVisibility(tune?View.VISIBLE:View.GONE);surface(presetTab,tune?BG:PALE,14);surface(tuneTab,tune?PALE:BG,14);presetTab.setSelected(!tune);tuneTab.setSelected(tune);}
+    private void showEffectPanel(boolean tune){presetPanel.setVisibility(tune?View.GONE:View.VISIBLE);tunePanel.setVisibility(tune?View.VISIBLE:View.GONE);choice(presetTab,!tune);choice(tuneTab,tune);}
     private void chooseTheme(){new AlertDialog.Builder(this).setTitle("Appearance").setSingleChoiceItems(ThemePalette.NAMES,prefs.getInt("theme",0),(dialog,index)->{saveSettings();prefs.edit().putInt("theme",index).apply();dialog.dismiss();recreate();}).setNegativeButton("Done",null).show();}
-    private void applyWorkspace(){if(!studioMode&&presetPanel!=null)showEffectPanel(false);for(View view:advancedViews)view.setVisibility(studioMode?View.VISIBLE:View.GONE);for(Button b:modeButtons){boolean selected=b.getText().toString().equals(studioMode?"Studio":"Simple");surface(b,selected?PALE:BG,14);b.setSelected(selected);} }
-    private void presetSurface(Button b,boolean selected){GradientDrawable fill=shape(selected?PALE:BG,16);fill.setStroke(dp(1),selected?TEAL:palette.border);b.setBackground(new RippleDrawable(ColorStateList.valueOf((TEAL&0xFFFFFF)|0x22000000),fill,shape(Color.WHITE,16)));b.setSelected(selected);}
+    private void applyWorkspace(){if(!studioMode&&presetPanel!=null)showEffectPanel(false);for(View view:advancedViews)view.setVisibility(studioMode?View.VISIBLE:View.GONE);for(Button b:modeButtons){boolean selected=b.getText().toString().equals(studioMode?"Studio":"Simple");choice(b,selected);} }
+    private void presetSurface(Button b,boolean selected){GradientDrawable fill=shape(selected?INK:Color.TRANSPARENT,6);if(!selected)fill.setStroke(dp(1),palette.border);b.setBackground(new RippleDrawable(ColorStateList.valueOf((TEAL&0xFFFFFF)|0x22000000),fill,shape(Color.WHITE,16)));b.setSelected(selected);}
     private void renderPresets(LinearLayout library,String query,String category){library.removeAllViews();Arrays.fill(presets,null);String q=query.toLowerCase(Locale.ROOT).trim();int found=0;
         for(int i=0;i<presetTitles.length;i++){boolean speechPreset=i==1||(i>=6&&i<=13&&i!=7);if(category.equals("Speech")&&!speechPreset||category.equals("Character")&&(speechPreset||i==0))continue;if(!(presetTitles[i]+" "+presetHints[i]).toLowerCase(Locale.ROOT).contains(q))continue;final int index=i;Button p=button(presetTitles[i]+"\n"+presetHints[i],BG);p.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);p.setTextSize(13);p.setMinHeight(dp(68));p.setContentDescription(presetTitles[i]+", "+presetHints[i]);presets[i]=p;fullButton(library,p);presetSurface(p,i==presetIndex);p.setOnClickListener(v->applyPreset(index));found++;}
         if(found==0)library.addView(text("No matching presets. Try another name.",13,SUB));
@@ -128,28 +133,33 @@ public final class MainActivity extends Activity implements AudioSessionService.
         active=snapshot.active;ready=snapshot.ready;isMuted=snapshot.muted;calibrating=snapshot.calibrating;liveInputId=snapshot.inputId;liveOutputId=snapshot.outputId;
         if(!active){onStopped(snapshot.reason);return;}
         refreshDevices();enabled(input,false);enabled(output,false);enabled(refresh,false);enabled(fast,false);enabled(start,!snapshot.stopping);enabled(mute,ready&&!calibrating);enabled(calibrate,ready&&!calibrating);start.setText("Stop session");icon(start,5,start.getCurrentTextColor(),false);
-        if(snapshot.stopping){status.setText("Stopping session…");sessionBadge.setText("STOPPING · MUTED");}
-        else if(ready)updateLiveState();else{status.setText("Checking audio route · muted");sessionBadge.setText("CHECKING CONNECTIONS");}
+        if(snapshot.stopping){status.setText("Stopping session…");stage("Stopping",RouteView.CHECKING);}
+        else if(ready)updateLiveState();else{status.setText("Checking audio route · muted");stage("Checking",RouteView.CHECKING);}
+    }
+    /** A selector captioned by its letter of the mark: I for the microphone, O for the speaker. */
+    private void endpoint(LinearLayout parent,String letter,String label,Spinner spinner){
+        LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(0,dp(6),0,dp(6));
+        TextView glyph=heading(letter,52);glyph.setGravity(Gravity.CENTER);glyph.setIncludeFontPadding(false);glyph.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);row.addView(glyph,new LinearLayout.LayoutParams(dp(44),-2));
+        LinearLayout column=vertical();TextView caption=text(label,11,SUB);caption.setLetterSpacing(0.14f);caption.setPadding(dp(2),0,0,dp(2));column.addView(caption);
+        GradientDrawable box=shape(Color.TRANSPARENT,6);box.setStroke(dp(1),palette.border);spinner.setBackground(box);spinner.setMinimumHeight(dp(52));spinner.setPopupBackgroundDrawable(shape(PAPER,8));column.addView(spinner,new LinearLayout.LayoutParams(-1,-2));
+        row.addView(column,new LinearLayout.LayoutParams(0,-2,1));parent.addView(row);
     }
     private void buildLive(LinearLayout page) {
-        pageTitle(page,"Live voice","Speak clearly. Be heard.");
-        LinearLayout hero=card(page);GradientDrawable midnight=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xFF202729,0xFF102E2B});midnight.setCornerRadius(dp(24));hero.setBackground(midnight);
-        sessionBadge=text("READY WHEN YOU ARE",10,0xFF9AD7CA);sessionBadge.setLetterSpacing(0.12f);hero.addView(sessionBadge);
-        TextView h=text("Your voice. In control.",21,Color.WHITE);h.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));hero.addView(h);
-        meter=new MeterView(this);hero.addView(meter,new LinearLayout.LayoutParams(-1,dp(60)));
-        level=text("Microphone level  —",12,0xFFD0E3DF);hero.addView(level);
-        route=text("Start muted. Unmute when you are ready.",12,0xFFB4CDC7);hero.addView(route);
-        LinearLayout workspace=card(page);workspace.addView(heading("Your workspace",18));workspace.addView(text("Simple for quick speaking. Studio for full sound control.",12,SUB));
-        LinearLayout modes=new LinearLayout(this);for(String title:new String[]{"Simple","Studio"}){Button mode=button(title,BG);modeButtons.add(mode);LinearLayout.LayoutParams ml=new LinearLayout.LayoutParams(0,-2,1);ml.setMargins(0,dp(8),dp(4),0);modes.addView(mode,ml);mode.setOnClickListener(v->{studioMode=title.equals("Studio");prefs.edit().putBoolean("studioMode",studioMode).apply();applyWorkspace();});}workspace.addView(modes);
-        LinearLayout connections=card(page);connections.addView(heading("Connections",19));connectionCount=text("Choose your microphone and speaker",12,SUB);connections.addView(connectionCount);
-        TextView micLabel=text("MICROPHONE",10,SUB);micLabel.setLetterSpacing(0.09f);connections.addView(micLabel);
-        input=new Spinner(this);input.setContentDescription("Choose microphone input");input.setMinimumHeight(dp(52));input.setBackground(shape(BG,14));input.setPopupBackgroundDrawable(shape(PAPER,16));connections.addView(input,new LinearLayout.LayoutParams(-1,-2));
-        TextView speakerLabel=text("SPEAKER",10,SUB);speakerLabel.setLetterSpacing(0.09f);speakerLabel.setPadding(0,dp(14),0,dp(6));connections.addView(speakerLabel);
-        output=new Spinner(this);output.setContentDescription("Choose speaker output");output.setMinimumHeight(dp(52));output.setBackground(shape(BG,14));output.setPopupBackgroundDrawable(shape(PAPER,16));connections.addView(output,new LinearLayout.LayoutParams(-1,-2));
+        // The screen answers one question: is my voice reaching the speaker? The route is the mark itself.
+        sessionBadge=heading("Ready",76);sessionBadge.setLineSpacing(0,0.82f);sessionBadge.setPadding(dp(2),dp(2),0,0);sessionBadge.setIncludeFontPadding(false);sessionBadge.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);page.addView(sessionBadge);
+        meter=new RouteView(this,INK,palette.warning);LinearLayout.LayoutParams routeSize=new LinearLayout.LayoutParams(-1,-2);routeSize.topMargin=dp(6);page.addView(meter,routeSize);
+        level=text("Microphone level  —",13,INK);level.setTypeface(Typeface.MONOSPACE);page.addView(level);
+        route=text("Start muted. Unmute when you are ready.",13,SUB);page.addView(route);
+        LinearLayout connections=card(page);connectionCount=text("Choose your microphone and speaker",12,SUB);
+        input=new Spinner(this);input.setContentDescription("Choose microphone input");
+        output=new Spinner(this);output.setContentDescription("Choose speaker output");
+        endpoint(connections,"I","MICROPHONE",input);endpoint(connections,"O","SPEAKER",output);connections.addView(connectionCount);
         LinearLayout tools=new LinearLayout(this);LinearLayout.LayoutParams first=new LinearLayout.LayoutParams(0,-2,1);first.setMargins(0,dp(12),dp(4),0);LinearLayout.LayoutParams second=new LinearLayout.LayoutParams(0,-2,1);second.setMargins(dp(4),dp(12),0,0);
         refresh=button("Refresh",BG);icon(refresh,7,TEAL,false);tools.addView(refresh,first);refresh.setOnClickListener(v->ensurePermissions());
         Button pair=button("Pair speaker",BG);icon(pair,8,TEAL,false);tools.addView(pair,second);pair.setOnClickListener(v->openExternal(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));connections.addView(tools);
         Button help=button("About device selection",PAPER);help.setTextSize(12);help.setTextColor(TEAL);fullButton(connections,help);help.setOnClickListener(v->details("Device selection","Only connected media routes appear here. Hands-free Bluetooth microphones and phone earpieces are excluded. Same-name ports are numbered; Bluetooth media and LE Audio are different routes. Android must verify your choice before Unmute. A disconnected selection is cleared, never replaced automatically."));
+        LinearLayout workspace=card(page);workspace.addView(heading("Your workspace",18));workspace.addView(text("Simple for quick speaking. Studio for full sound control.",12,SUB));
+        LinearLayout modes=new LinearLayout(this);for(String title:new String[]{"Simple","Studio"}){Button mode=button(title,BG);modeButtons.add(mode);LinearLayout.LayoutParams ml=new LinearLayout.LayoutParams(0,-2,1);ml.setMargins(0,dp(8),dp(4),0);modes.addView(mode,ml);mode.setOnClickListener(v->{studioMode=title.equals("Studio");prefs.edit().putBoolean("studioMode",studioMode).apply();applyWorkspace();});}workspace.addView(modes);
         LinearLayout tuning=card(page);tuning.addView(heading("Session tuning",19));
         fast=toggle("Low latency mode");fast.setChecked(true);tuning.addView(fast);fast.setOnCheckedChangeListener((b,on)->engine.setPreferFast(on));
         gain=new Slider(tuning,"Microphone gain",290,90,p->String.format(Locale.UK,"%.1f×",0.1f+p/100f));gain.setOnChange(()->engine.setGain(0.1f+gain.value()/100f));
@@ -164,14 +174,14 @@ public final class MainActivity extends Activity implements AudioSessionService.
     }
     private void buildStudio(LinearLayout page) {
         pageTitle(page,"Effects","Every voice. One collection.");
-        LinearLayout choices=card(page);choices.addView(text("CURRENT SOUND",10,TEAL));presetName=heading("Natural",25);choices.addView(presetName);choices.addView(text("17 original presets for speaking and creative performance. Select a sound, then fine-tune it in Studio mode.",13,SUB));
+        LinearLayout choices=card(page);TextView current=text("CURRENT SOUND",11,SUB);current.setLetterSpacing(0.14f);choices.addView(current);presetName=heading("Natural",40);presetName.setLineSpacing(0,0.88f);choices.addView(presetName);choices.addView(text("17 original presets for speaking and creative performance. Select a sound, then fine-tune it in Studio mode.",13,SUB));
         LinearLayout filters=new LinearLayout(this);final String[] category={"All"};final String[] query={""};
         LinearLayout effectNavigation=new LinearLayout(this);presetTab=button("Presets · 17",PALE);tuneTab=button("Sound controls",BG);effectNavigation.addView(presetTab,new LinearLayout.LayoutParams(0,-2,1));effectNavigation.addView(tuneTab,new LinearLayout.LayoutParams(0,-2,1));choices.addView(effectNavigation);
         presetPanel=vertical();choices.addView(presetPanel);tunePanel=vertical();page.addView(tunePanel);
         presetTab.setOnClickListener(v->showEffectPanel(false));tuneTab.setOnClickListener(v->{studioMode=true;prefs.edit().putBoolean("studioMode",true).apply();applyWorkspace();showEffectPanel(true);});
-        EditText search=new EditText(this);search.setSingleLine(true);search.setTextSize(14);search.setTextColor(INK);search.setHintTextColor(SUB);search.setHint("Search voice presets");search.setPadding(dp(14),dp(8),dp(14),dp(8));search.setBackground(shape(BG,14));presetPanel.addView(search,new LinearLayout.LayoutParams(-1,dp(52)));
+        EditText search=new EditText(this);search.setSingleLine(true);search.setTextSize(14);search.setTextColor(INK);search.setHintTextColor(SUB);search.setHint("Search voice presets");search.setPadding(dp(14),dp(8),dp(14),dp(8));search.setBackground(outline());presetPanel.addView(search,new LinearLayout.LayoutParams(-1,dp(52)));
         LinearLayout library=vertical();
-        for(String group:new String[]{"All","Speech","Character"}){Button filter=button(group,BG);filter.setTextSize(12);filters.addView(filter,new LinearLayout.LayoutParams(0,-2,1));filter.setOnClickListener(v->{category[0]=group;for(int n=0;n<filters.getChildCount();n++){Button chip=(Button)filters.getChildAt(n);surface(chip,chip==filter?PALE:BG,14);chip.setSelected(chip==filter);}renderPresets(library,query[0],category[0]);});}
+        for(String group:new String[]{"All","Speech","Character"}){Button filter=button(group,BG);filter.setTextSize(14);choice(filter,group.equals("All"));filters.addView(filter,new LinearLayout.LayoutParams(0,-2,1));filter.setOnClickListener(v->{category[0]=group;for(int n=0;n<filters.getChildCount();n++){Button chip=(Button)filters.getChildAt(n);choice(chip,chip==filter);}renderPresets(library,query[0],category[0]);});}
         presetPanel.addView(filters);presetPanel.addView(library);renderPresets(library,"","All");
         search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){}public void onTextChanged(CharSequence s,int a,int b,int c){query[0]=s.toString();renderPresets(library,query[0],category[0]);}public void afterTextChanged(Editable e){}});
         LinearLayout controls=card(tunePanel);advancedViews.add(controls);controls.addView(heading("Sound shaping",19));
@@ -208,7 +218,7 @@ public final class MainActivity extends Activity implements AudioSessionService.
         intro.addView(text("This guide lists examples from manufacturer pages. It is not an exhaustive market list or a list of device-tested models. Malaysian stock and availability vary.",12,SUB));
         LinearLayout generic=card(page);generic.addView(heading("Generic Bluetooth speaker",19));generic.addView(text("No brand name needed. Pair in Android Bluetooth settings, enable Media audio, then select the speaker on Live. Labels such as BT Speaker, Wireless Speaker or a model code are normal. Listing it here does not add a driver; Android must expose a working audio output.",13,SUB));
         Button genericHelp=button("Open Bluetooth settings",PALE);fullButton(generic,genericHelp);genericHelp.setOnClickListener(v->openExternal(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));
-        EditText search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setTextColor(INK);search.setHintTextColor(SUB);search.setHint("Search brand or model");search.setPadding(dp(16),dp(10),dp(16),dp(10));search.setBackground(shape(PAPER,14));page.addView(search,new LinearLayout.LayoutParams(-1,dp(52)));
+        EditText search=new EditText(this);search.setSingleLine(true);search.setTextSize(15);search.setTextColor(INK);search.setHintTextColor(SUB);search.setHint("Search brand or model");search.setPadding(dp(16),dp(10),dp(16),dp(10));search.setBackground(outline());page.addView(search,new LinearLayout.LayoutParams(-1,dp(52)));
         catalogCards=vertical();LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(14);page.addView(catalogCards,lp);renderCatalog("");
         search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){}public void onTextChanged(CharSequence s,int a,int b,int c){renderCatalog(s.toString());}public void afterTextChanged(Editable e){}});
         page.addView(text("Other brands are welcome if Android exposes a Bluetooth media route. Wi-Fi-only speakers and proprietary wireless dongles need a separate audio connection. Speaker stereo/party linking is managed by the manufacturer.",12,SUB));
@@ -226,7 +236,7 @@ public final class MainActivity extends Activity implements AudioSessionService.
         if(found==0)catalogCards.addView(text("No examples found. You can still connect an unlisted Bluetooth media speaker.",14,SUB));
     }
     private void buildAbout(LinearLayout page){
-        pageTitle(page,"About MicBridge","An independent voice studio. Made with care.");page.addView(text("Version 0.7.0 preview · Android 8+",12,SUB));
+        pageTitle(page,"About MicBridge","An independent voice studio. Made with care.");page.addView(text("Version 0.8.0 preview · Android 8+",12,SUB));
         LinearLayout creator=card(page);creator.addView(heading("Created by",16));creator.addView(heading(AppInfo.CREATOR,22));creator.addView(text("An independent project to make live speech amplification and creative voice tools more accessible. Built for lectures, presentations and everyday voice experiments.",14,SUB));
         LinearLayout support=card(page);support.addView(heading("Support the project",20));support.addView(text("Visit my GitHub to follow development. You can support the project on Ko-fi, or email me personally. Support is voluntary; Ko-fi opens in your browser.",14,SUB));
         Button kofi=button("Support on Ko-fi",TEAL);fullButton(support,kofi);kofi.setOnClickListener(v->openExternal(new Intent(Intent.ACTION_VIEW,Uri.parse(AppInfo.KOFI))));
@@ -243,11 +253,11 @@ public final class MainActivity extends Activity implements AudioSessionService.
         catch(ActivityNotFoundException error){android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);clipboard.setPrimaryClip(ClipData.newPlainText("MicBridge creator email",AppInfo.EMAIL));Toast.makeText(this,"Email address copied: "+AppInfo.EMAIL,Toast.LENGTH_LONG).show();}
     }
     private void emailFeedback(){
-        String body="MicBridge 0.7.0 preview feedback\n\nPhone and Android version: \nMicrophone and adapter: \nSpeaker and connection type: \nFast or Balanced mode: \nPreset and gain: \nDelay and sound quality: \nSession length and stability: \nUnderruns / capture backlog trimmed: \nMy experience, bugs or feature requests: \n";
+        String body="MicBridge 0.8.0 preview feedback\n\nPhone and Android version: \nMicrophone and adapter: \nSpeaker and connection type: \nFast or Balanced mode: \nPreset and gain: \nDelay and sound quality: \nSession length and stability: \nUnderruns / capture backlog trimmed: \nMy experience, bugs or feature requests: \n";
         try{startActivity(new Intent(Intent.ACTION_SENDTO,Uri.parse("mailto:"+AppInfo.EMAIL+"?subject="+Uri.encode("MicBridge — beta feedback and requests")+"&body="+Uri.encode(body))));}
         catch(ActivityNotFoundException error){emailCreator("MicBridge — beta feedback and requests");}
     }
-    private void showPage(int index) {prefs.edit().putInt("page",index).apply();if(selectedPage>=0)pageScroll[selectedPage]=scroll.getScrollY();selectedPage=index;for(int i=0;i<4;i++){pages[i].setVisibility(i==index?View.VISIBLE:View.GONE);surface(tabs[i],PAPER,14);icon(tabs[i],i,i==index?TEAL:SUB,true);tabs[i].setTextColor(i==index?TEAL:SUB);tabs[i].setSelected(i==index);}scroll.post(()->{if(selectedPage==index)scroll.scrollTo(0,pageScroll[index]);});}
+    private void showPage(int index) {prefs.edit().putInt("page",index).apply();if(selectedPage>=0)pageScroll[selectedPage]=scroll.getScrollY();selectedPage=index;for(int i=0;i<4;i++){pages[i].setVisibility(i==index?View.VISIBLE:View.GONE);choice(tabs[i],i==index);}scroll.post(()->{if(selectedPage==index)scroll.scrollTo(0,pageScroll[index]);});}
     private final class Slider {
         final SeekBar bar;final TextView label;final String title;final Formatter formatter;Runnable callback;
         Slider(LinearLayout parent,String title,int max,int value,Formatter f) {
@@ -269,7 +279,7 @@ public final class MainActivity extends Activity implements AudioSessionService.
         for(Slider control:new Slider[]{pitch,tone,bass,mid,treble,growl,robot,echo,delay,noise,deEss,metal}){enabled(control.bar,bypass.isChecked());control.label.setAlpha(bypass.isChecked()?1f:0.5f);}
         enabled(clarity,bypass.isChecked());enabled(speech,bypass.isChecked());enabled(autoLevel,bypass.isChecked());
         String title=presetIndex>=0?presetTitles[presetIndex]:"Custom voice";presetName.setText(title);
-        for(int i=0;i<presetTitles.length;i++){if(presets[i]!=null){presetSurface(presets[i],i==presetIndex);presets[i].setTextColor(i==presetIndex?TEAL:INK);presets[i].setSelected(i==presetIndex);}}
+        for(int i=0;i<presetTitles.length;i++){if(presets[i]!=null){presetSurface(presets[i],i==presetIndex);presets[i].setTextColor(i==presetIndex?BG:INK);presets[i].setSelected(i==presetIndex);}}
         fxSummary.setText(!bypass.isChecked()?"Effects bypassed • natural voice":pitch.value()!=6?"Pitch shifting adds a short processing delay":echo.value()>0?"Echo timing changes repeat spacing, not Bluetooth delay":"Voice controls update during your session");
     }
     private void restoreSettings() {
@@ -339,7 +349,7 @@ public final class MainActivity extends Activity implements AudioSessionService.
         AudioDeviceInfo selectedInput=inputs.get(selectedId(input)),selectedOutput=outputs.get(selectedId(output));
         if(selectedInput==null||selectedOutput==null){status.setText("Choose an available microphone and speaker first.");return;}
         if(!engine.isConnected()){status.setText("Preparing audio controls. Please retry in a moment.");return;}
-        active=true;ready=false;isMuted=true;liveInputId=selectedInput.getId();liveOutputId=selectedOutput.getId();enabled(input,false);enabled(output,false);enabled(refresh,false);enabled(fast,false);start.setText("Stop session");icon(start,5,start.getCurrentTextColor(),false);sessionBadge.setText("CHECKING CONNECTIONS");enabled(mute,false);mute.setText("Unmute");status.setText("Checking your audio route • muted");route.setText("Waiting for microphone and speaker…");if(!engine.start(selectedInput,selectedOutput))onStopped("Audio controls are reconnecting. Please retry.");
+        active=true;ready=false;isMuted=true;liveInputId=selectedInput.getId();liveOutputId=selectedOutput.getId();enabled(input,false);enabled(output,false);enabled(refresh,false);enabled(fast,false);start.setText("Stop session");icon(start,5,start.getCurrentTextColor(),false);stage("Checking",RouteView.CHECKING);enabled(mute,false);mute.setText("Unmute");status.setText("Checking your audio route • muted");route.setText("Waiting for microphone and speaker…");if(!engine.start(selectedInput,selectedOutput))onStopped("Audio controls are reconnecting. Please retry.");
     }
     private void toggleMute(){
         if(!ready||calibrating)return;
@@ -351,12 +361,12 @@ public final class MainActivity extends Activity implements AudioSessionService.
         }else{isMuted=!isMuted;engine.setMuted(isMuted);updateLiveState();}
     }
     private void stopAudio(String reason){ready=false;enabled(mute,false);enabled(calibrate,false);enabled(start,false);status.setText("Stopping session…");engine.stop(reason);}
-    private void updateLiveState(){mute.setText(isMuted?"Unmute":"Mute now");surface(mute,isMuted?PALE:palette.warning,16);sessionBadge.setText(calibrating?"CALIBRATING · MUTED":isMuted?"MONITORING · MUTED":"VOICE IS LIVE");status.setText(calibrating?"Calibrating • stay quiet":isMuted?"Ready • muted · microphone listening":"Live • voice to speaker");}
+    private void updateLiveState(){mute.setText(isMuted?"Unmute":"Mute now");surface(mute,isMuted?PALE:palette.warning,16);mute.setTextColor(palette.buttonText(isMuted?PALE:palette.warning));icon(mute,6,mute.getCurrentTextColor(),false);stage(calibrating?"Calibrating":isMuted?"Muted":"Live",calibrating?RouteView.CALIBRATING:isMuted?RouteView.MUTED:RouteView.LIVE);status.setText(calibrating?"Calibrating • stay quiet":isMuted?"Ready • muted · microphone listening":"Live • voice to speaker");}
     @Override public void onReady(String actual){if(destroyed||!active||!engine.isRunning())return;ready=true;route.setText(actual);enabled(calibrate,!calibrating);enabled(mute,!calibrating);updateLiveState();}
     @Override public void onMeter(float peak){if(destroyed||!active)return;meter.push(peak);float db=peak>0?(float)(20*Math.log10(peak)):-60;level.setText(String.format(Locale.UK,"Microphone peak  %.0f dBFS%s",Math.max(-60,db),peak>0.98f?" · input clipping":""));}
     @Override public void onStopped(String reason){
         active=false;ready=false;calibrating=false;isMuted=true;if(destroyed)return;enabled(calibrate,false);enabled(fast,true);audioHealth.setText("Buffer diagnostics appear during a session.");calibrationStatus.setText("Start a muted session to calibrate background noise.");
-        status.setText(reason);route.setText("Start muted. Unmute when you are ready.");meter.clear();level.setText("Microphone level  —");start.setText("Start session");icon(start,4,start.getCurrentTextColor(),false);sessionBadge.setText("READY WHEN YOU ARE");mute.setText("Unmute");enabled(mute,false);surface(mute,PALE,16);enabled(input,true);enabled(output,true);enabled(refresh,true);refreshDevices();
+        status.setText(reason);route.setText("Start muted. Unmute when you are ready.");meter.clear();level.setText("Microphone level  —");start.setText("Start session");icon(start,4,start.getCurrentTextColor(),false);stage("Ready",RouteView.IDLE);mute.setText("Unmute");enabled(mute,false);surface(mute,PALE,16);mute.setTextColor(palette.buttonText(PALE));icon(mute,6,mute.getCurrentTextColor(),false);enabled(input,true);enabled(output,true);enabled(refresh,true);refreshDevices();
     }
     @Override public void onAudioHealth(String details){if(!destroyed&&active)audioHealth.setText(details);}
     @Override public void onCalibration(float noiseRms){if(destroyed||!ready)return;calibrating=false;enabled(calibrate,true);enabled(mute,true);float db=20*(float)Math.log10(Math.max(0.000001f,noiseRms));updateLiveState();calibrationStatus.setText(String.format(Locale.UK,"Background measured: %.0f dBFS. %s",db,noiseRms>0.025f?"That was loud. Stay quiet and retry; noise reduction cannot remove speech or heavy room noise.":"Voice care adjusted for this session. You remain muted."));}

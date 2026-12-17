@@ -20,9 +20,9 @@ public final class SessionThemeTest {
         for(int mode=0;mode<4;mode++)for(boolean night:new boolean[]{false,true}){
             ThemePalette p=ThemePalette.resolve(mode,night);
             check(contrast(p.ink,p.surface)>=4.5,"Body contrast "+mode);check(contrast(p.secondary,p.surface)>=4.5,"Secondary contrast "+mode);check(contrast(p.secondary,p.background)>=4.5,"Page subtitle contrast "+mode);
-            check(contrast(p.accent,p.soft)>=4.5,"Selected label contrast "+mode);check(contrast(p.buttonText(p.ink),p.ink)>=4.5,"Primary action contrast "+mode);check(contrast(p.buttonText(p.accent),p.accent)>=4.5,"Accent action contrast "+mode);
+            check(contrast(p.accent,p.soft)>=4.5,"Selected label contrast "+mode);check(contrast(p.buttonText(p.ink),p.ink)>=4.5,"Primary action contrast "+mode);check(contrast(p.buttonText(p.accent),p.accent)>=4.5,"Accent action contrast "+mode);check(contrast(p.buttonText(p.warning),p.warning)>=4.5,"Live action contrast "+mode);check(contrast(p.warning,p.background)>=3.0,"Live word contrast "+mode);
             if(mode==0)check(p.dark==night,"Follow system appearance");if(mode==3)check(p.background==0xFF000000,"OLED background");
         }
-        System.out.println("PASS: session start/route verification, immutable snapshots, explicit unmute, calibration, disconnect/focus stop, stale callback rejection and restart guards; system/light/dark/OLED text and action contrast.");
+        System.out.println("PASS: session start/route verification, immutable snapshots, explicit unmute, calibration, disconnect/focus stop, stale callback rejection and restart guards; system/light/dark/OLED text, action and live-state contrast.");
     }
 }

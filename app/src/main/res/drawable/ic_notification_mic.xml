@@ -1,3 +1,4 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M12,14a3,3 0,0 0,3 -3V5a3,3 0,0 0,-6 0v6a3,3 0,0 0,3 3M17,11a5,5 0,0 1,-10 0H5a7,7 0,0 0,6 6.93V21H7v2h10v-2h-4v-3.07A7,7 0,0 0,19 11z" />
+    <!-- Clip-on mic from the MicBridge mark: body, mesh port and status light cut out -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M10,1.5h4a3,3 0,0 1,3 3v15a3,3 0,0 1,-3 3h-4a3,3 0,0 1,-3 -3v-15a3,3 0,0 1,3 -3z M12,4.6a2.4,2.4 0,1 0,0.001 0z M10.6,11.2h2.8v1.3h-2.8z" />
 </vector>
