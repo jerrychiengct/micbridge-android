@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  MicBridge 1.0 teaser, app-user cut, 30 s, silent.
+  MicBridge 1.0 teaser, app-user cut, 30 s. ?r=916 for 9:16, ?lang=ms for Bahasa Malaysia text.
   teaser-users.html          -> 16:9, 1920x1080
   teaser-users.html?r=916    -> 9:16, 1080x1920 (Reels, TikTok, Shorts)
   Every visual is a pure function of global time: seek(t). Space pauses, arrows scrub.
@@ -114,6 +114,30 @@
 
 <script>
 const PORTRAIT = new URLSearchParams(location.search).get('r') === '916';
+// ?lang=ms: casual ("sempoi") Bahasa Malaysia copy. App labels (Start, Hum filter, Feedback guard, preset names) stay as in the app.
+const MS = new URLSearchParams(location.search).get('lang') === 'ms';
+if (MS) {
+  document.documentElement.lang = 'ms';
+  const T = {
+    s1a: 'Kena cakap depan ramai?',
+    s1b: 'Tak payah <span class="live">jerit</span>-jerit.',
+    s2a: 'Guna je phone dan speaker<br>yang kau dah ada.',
+    s3e: 'Tiga langkah je',
+    st1: '<i>1</i>Pilih mic dan speaker',
+    st2: '<i>2</i>Tekan Start. Mula-mula mute.',
+    st3: '<i>3</i>Unmute, terus cakap',
+    s3c: 'Bluetooth · wayar · USB · speaker phone',
+    s4e: 'Baru dalam 1.0',
+    s4a: 'Takde dengung.<br>Kurang berdesing.',
+    s4b: 'Hum filter &amp; Feedback guard,<br>dah on dari awal.',
+    s5a: '17 suara.',
+    s5b: 'Lecture untuk kelas. Watak untuk suka-suka.',
+    h6: 'Suara kau,<br>lagi padu<span class="live">.</span>',
+    b6: '<span class="btn">Download percuma</span>',
+    c6: '<span class="chip">Android 8+</span><span class="chip">Tak perlu akaun</span><span class="chip">Takde iklan</span>',
+  };
+  for (const [id, html] of Object.entries(T)) document.getElementById(id).innerHTML = html;
+}
 const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 1920 : 1080, DURATION = 30;
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -164,11 +188,19 @@ function layout() {
   place('b6', { x: 160, y: 650, size: 40 }, { ...C, y: 1320, size: 42 });
   place('c6', { x: 150, y: 780, size: 24 }, { ...C, y: 1430, size: 26 });
   place('u6', { x: 164, y: 880, size: 26 }, { ...C, y: 1510, size: 26 });
+  if (MS) { // BM lines run longer: keep scene 1 inside the 9:16 frame and scene 4 clear of the waveform
+    place('s1a', { x: 160, y: 340, size: 104 }, { ...C, y: 700, size: 82 });
+    place('s1b', { x: 160, y: 460, size: 104 }, { ...C, y: 810, size: 82 });
+    place('s4a', { x: 160, y: 270, size: 82 }, { ...C, y: 480, size: 108 });
+    place('s4b', { x: 164, y: 470, size: 32 }, { ...C, y: 760, size: 36 });
+  }
   const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.transform = window.RENDER ? '' : `scale(${s})`;
 }
 
 const SCENES = [['s1', 0, 4.4], ['s2', 4, 9.4], ['s3', 9, 17.4], ['s4', 17, 22.4], ['s5', 22, 26.4], ['s6', 26, 30.01]];
-const PRESETS = [['Lecture', 'Clear, steady speech'], ['Studio Speech', 'Balanced dialogue'], ['Warm Narrator', 'Warm storytelling'], ['Broadcast', 'Radio presence'], ['Vigilante', 'Deep, gritty hero'], ['Cyber Pilot', 'Sci-fi character'], ['Synthetic Overlord', 'Metallic layers'], ['Cinematic', 'Deep trailer texture']];
+const PRESETS = MS
+  ? [['Lecture', 'Jelas dan stabil'], ['Studio Speech', 'Dialog seimbang'], ['Warm Narrator', 'Bercerita, mesra'], ['Broadcast', 'Gaya DJ radio'], ['Vigilante', 'Hero garau, kasar'], ['Cyber Pilot', 'Watak sci-fi'], ['Synthetic Overlord', 'Bunyi besi berlapis'], ['Cinematic', 'Garau ala trailer']]
+  : [['Lecture', 'Clear, steady speech'], ['Studio Speech', 'Balanced dialogue'], ['Warm Narrator', 'Warm storytelling'], ['Broadcast', 'Radio presence'], ['Vigilante', 'Deep, gritty hero'], ['Cyber Pilot', 'Sci-fi character'], ['Synthetic Overlord', 'Metallic layers'], ['Cinematic', 'Deep trailer texture']];
 const cards = PRESETS.map(([b, s]) => { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<b>${b}</b><span>${s}</span>`; d.style.width = '440px'; $('cards').appendChild(d); return d; });
 
 function voicePath(t) {

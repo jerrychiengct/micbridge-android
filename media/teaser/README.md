@@ -5,9 +5,10 @@ Two motion-graphic cuts in the black glass style of the app and GitHub page. The
 | Cut | Viewer | Length | Files |
 | --- | --- | --- | --- |
 | App users | People who might try the app | 30 s, voiceover | [9:16 for Reels/TikTok/Shorts](micbridge-teaser-users-9x16.mp4) (1080×1920) · [16:9](micbridge-teaser-users-16x9.mp4) (1920×1080) · source [teaser-users.html](teaser-users.html) |
+| App users, Bahasa Malaysia (sempoi) | Malaysian users | 30 s, BM voiceover | [9:16](micbridge-teaser-users-ms-9x16.mp4) (1080×1920) · [16:9](micbridge-teaser-users-ms-16x9.mp4) (1920×1080) · same source with `?lang=ms` · audio [voiceover-users-ms.m4a](voiceover-users-ms.m4a) |
 | Story | Investors and partners | 42 s | [16:9](micbridge-teaser-v1.mp4) (1920×1080) · source [teaser.html](teaser.html) |
 
-- **Preview and edit:** open the HTML file in a browser. Space pauses, arrow keys scrub. Add `?r=916` to `teaser-users.html` for the vertical layout.
+- **Preview and edit:** open the HTML file in a browser. Space pauses, arrow keys scrub. Add `?r=916` to `teaser-users.html` for the vertical layout and `?lang=ms` for the Bahasa Malaysia text (combine as `?r=916&lang=ms`).
 - **Render:** `node render.js sheet|video [page] [query] [fps] [music]`. Examples:
   - `node render.js video teaser-users.html r=916` → `out/teaser-users-r916.mp4`
   - `node render.js video teaser-users.html` → `out/teaser-users.mp4`
@@ -52,6 +53,23 @@ The voiceover in both MP4s and in `voiceover-users.m4a` is AI text-to-speech fro
 Every line matches the shipped app.
 
 **Recording your own voice instead:** a quiet, soft-furnished room; phone or mic about a hand's width from the mouth, slightly to the side; record the whole script three times in one WAV or M4A file; leave 2 s of silence at the start. Send the file and I will cut each line to its time, place it over a ducked music bed, and render both formats.
+
+### Bahasa Malaysia cut (sempoi, generated with ElevenLabs: voice "Adli Halim – Natural Calm Malay Narrator", model Flash v2.5)
+
+Casual, everyday Malaysian Malay with the English words people actually say (phone, speaker, mute, feedback). App labels stay as they appear in the app (Start, Unmute, Hum filter, Feedback guard, preset names), because the app itself is in English. Render with `lang=ms` (`node render.js video teaser-users.html "r=916&lang=ms"` → `out/teaser-users-r916langms.mp4`, `lang=ms` → `out/teaser-users-langms.mp4`), then mux `voiceover-users-ms.m4a` on with the same `ffmpeg … -c copy` command as above.
+
+On screen: "Kena cakap depan ramai? Tak payah jerit-jerit." · "Guna je phone dan speaker yang kau dah ada." · "Tiga langkah je": Pilih mic dan speaker / Tekan Start. Mula-mula mute. / Unmute, terus cakap · "Baru dalam 1.0: Takde dengung. Kurang berdesing." · "17 suara. Lecture untuk kelas. Watak untuk suka-suka." · "Suara kau, lagi padu." · Download percuma · Tak perlu akaun · Takde iklan.
+
+| Start | Voiceover line |
+| --- | --- |
+| 0.3 s | Kena cakap depan ramai? Tak payah jerit-jerit. |
+| 4.5 s | MicBridge jadikan phone dengan speaker yang kau dah ada, terus jadi mic live. |
+| 9.5 / 12 / 14.5 s | Pilih mic dengan speaker. · Tekan Start. Mula-mula dia mute. · Unmute, terus cakap. |
+| 17.5 s | Versi satu poin kosong boleh tapis bunyi hum, dan elak feedback. |
+| 22.5 s | Tujuh belas suara, dari lecture sampai watak kelakar. |
+| 26.5 s | MicBridge. Suara kau, lagi padu. Percuma kat Android. |
+
+All lines fit their slots at normal speed (last line ends at 29.4 s); loudness −16 LUFS. The same licence note as above applies: credit ElevenLabs, and use a paid plan before running it in ads.
 
 ## Story cut (42 s)
 
