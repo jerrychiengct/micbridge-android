@@ -11,10 +11,6 @@ public final class StudioIcon extends Drawable {
     @Override public void draw(Canvas canvas){
         int saved=canvas.save();Rect bounds=getBounds();canvas.translate(bounds.left,bounds.top);canvas.scale(bounds.width()/24f,bounds.height()/24f);
         switch(kind){
-            case 0:for(int i=0;i<5;i++){float x=4+i*4,h=new float[]{5,12,18,10,5}[i];canvas.drawLine(x,12-h/2,x,12+h/2,paint);}break;
-            case 1:for(int i=0;i<3;i++){float x=5+i*7,y=new float[]{8,16,10}[i];canvas.drawLine(x,3,x,y-3,paint);canvas.drawLine(x,y+3,x,21,paint);canvas.drawCircle(x,y,2.6f,paint);}break;
-            case 2:canvas.drawRoundRect(5,2,19,22,3,3,paint);canvas.drawCircle(12,15,3.6f,paint);canvas.drawCircle(12,6.5f,1,paint);break;
-            case 3:canvas.drawCircle(12,12,9,paint);canvas.drawLine(12,11,12,17,paint);canvas.drawPoint(12,7,paint);break;
             case 4:Path triangle=new Path();triangle.moveTo(8,4);triangle.lineTo(19,12);triangle.lineTo(8,20);triangle.close();canvas.drawPath(triangle,paint);break;
             case 5:canvas.drawRoundRect(5,5,19,19,2,2,paint);break;
             case 6:canvas.drawRoundRect(9,3,15,14,3,3,paint);canvas.drawArc(6,7,18,18,0,180,false,paint);canvas.drawLine(12,18,12,22,paint);canvas.drawLine(8,22,16,22,paint);break;

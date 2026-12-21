@@ -8,9 +8,9 @@ import android.media.AudioDeviceInfo;
 final class AudioSessionClient {
     private final Context context;private final AudioSessionService.Listener listener;
     private AudioSessionService service;private boolean bound,visible;
-    private EffectSettings effects=EffectSettings.natural();private float gain=1;private boolean fast=true;
+    private EffectSettings effects=EffectSettings.natural();private float gain=1;private boolean fast=true,hum=true,guard=true;
     private final ServiceConnection connection=new ServiceConnection(){
-        public void onServiceConnected(ComponentName name,IBinder binder){service=((AudioSessionService.LocalBinder)binder).service();if(!service.snapshot().active){service.setEffects(effects);service.setGain(gain);service.setPreferFast(fast);}if(visible)service.attach(listener);}
+        public void onServiceConnected(ComponentName name,IBinder binder){service=((AudioSessionService.LocalBinder)binder).service();if(!service.snapshot().active){service.setEffects(effects);service.setGain(gain);service.setPreferFast(fast);}service.setCleaning(hum,guard);if(visible)service.attach(listener);}
         public void onServiceDisconnected(ComponentName name){service=null;if(visible)listener.onStopped("Audio service disconnected. Start a new session.");}
         @Override public void onBindingDied(ComponentName name){service=null;if(bound){context.unbindService(this);bound=false;}if(visible)listener.onStopped("Audio service stopped. Reopen the app to retry.");}
     };
@@ -28,5 +28,6 @@ final class AudioSessionClient {
     void calibrate(){if(service!=null)service.calibrate();}
     void setPreferFast(boolean value){fast=value;if(service!=null)service.setPreferFast(value);}
     void setGain(float value){gain=value;if(service!=null)service.setGain(value);}
+    void setCleaning(boolean humFilter,boolean feedbackGuard){hum=humFilter;guard=feedbackGuard;if(service!=null)service.setCleaning(hum,guard);}
     void setEffects(EffectSettings value){effects=value;if(service!=null)service.setEffects(value);}
 }

@@ -68,6 +68,7 @@ public final class AudioSessionService extends Service implements AudioEngine.Li
     SessionState.Snapshot snapshot(){return state.snapshot();}
     void setPreferFast(boolean value){engine.setPreferFast(value);}
     void setGain(float value){engine.setGain(value);}
+    void setCleaning(boolean hum,boolean guard){engine.setCleaning(hum,guard);}
     void setEffects(EffectSettings value){engine.setEffects(value);}
     void setMuted(boolean value){if(state.mute(value)){engine.setMuted(value);publish();}}
     void calibrate(){if(state.calibrate()){engine.calibrate();publish();}}

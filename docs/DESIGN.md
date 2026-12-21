@@ -1,4 +1,4 @@
-# 0.9.0 black glass interface
+# Black glass interface
 
 Brief: make the mark and the app feel premium and less crowded, with black glass as the reference.
 

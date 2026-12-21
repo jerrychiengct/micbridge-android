@@ -25,5 +25,5 @@ public final class VoicePresets {
             default:return EffectSettings.natural();
         }
     }
-    private static EffectSettings voice(float pitch,float tone,float bass,float mid,float treble,float grit,boolean speech,float robot,float echo,int delay,float noise,float deEss,boolean assist){return new EffectSettings(true,noise>0,pitch,tone,bass,mid,treble,grit,speech,robot,echo,delay,noise,deEss,assist);}
+    private static EffectSettings voice(float pitch,float tone,float bass,float mid,float treble,float grit,boolean speech,float robot,float echo,int delay,float noise,float deEss,boolean assist){return new EffectSettings(true,noise>0,pitch,tone,bass,mid,treble,grit,speech,robot,echo,delay,noise,deEss,assist,0);}
 }

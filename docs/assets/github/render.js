@@ -23,7 +23,7 @@ const pages = {
       <div class="eyebrow">Live voice · on your phone</div>
       <div style="font-size:86px;font-weight:300;letter-spacing:-.035em;line-height:1.02;margin:18px 0 26px">Your voice,<br>amplified<span class="live">.</span></div>
       <div style="font-size:23px;line-height:1.5;color:#B4B4BB;max-width:580px">Turn your Android phone and the speaker you already own into a live speech setup for lessons, workshops and talks.</div>
-      <div style="margin-top:38px"><span class="chip">Free preview</span><span class="chip">Android 8+</span><span class="chip">Processed on device</span></div>
+      <div style="margin-top:38px"><span class="chip">Version 1.0</span><span class="chip">Free</span><span class="chip">Android 8+</span><span class="chip">Processed on device</span></div>
     </div>
     <div class="phone" style="position:absolute;right:300px;top:110px;width:330px;transform:rotate(-4deg)"><img src="${img('black-muted.png')}"></div>
     <div class="phone" style="position:absolute;right:70px;top:60px;width:350px;transform:rotate(3deg)"><img src="${img('black-live.png')}"></div>
@@ -31,7 +31,7 @@ const pages = {
   'screens.png': [1600, 900, `
   <div class="stage" style="width:1600px;height:900px;display:flex;gap:48px;justify-content:center;padding-top:70px"><div class="grain"></div>
     ${[['black-live.png','Live','Your voice is reaching the speaker. The ring traces your level.'],
-       ['black-muted.png','Muted','The mic keeps listening; the speaker stays silent.'],
+       ['black-guard.png','Clean sound','Hum filter and Feedback guard, on from the start.'],
        ['black-effects.png','Effects','17 original voices for speaking and performance.'],
        ['light-live.png','Light glass','Four themes. Black glass is the default.']].map(([f,t,s])=>`
       <div style="width:320px;position:relative"><div class="phone"><img src="${img(f)}"></div>
@@ -42,7 +42,7 @@ const pages = {
     <div style="position:absolute;left:90px;top:120px;width:640px">
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:40px"><div style="width:74px;height:46px">${mark}</div><div style="font-size:30px;font-weight:500">MicBridge</div></div>
       <div style="font-size:76px;font-weight:300;letter-spacing:-.035em;line-height:1.03">Your voice,<br>amplified<span class="live">.</span></div>
-      <div style="font-size:22px;line-height:1.5;color:#B4B4BB;margin-top:24px;max-width:520px">Phone mic in, your speaker out. A free Android preview.</div>
+      <div style="font-size:22px;line-height:1.5;color:#B4B4BB;margin-top:24px;max-width:520px">Phone mic in, your speaker out. A free Android app.</div>
     </div>
     <div class="phone" style="position:absolute;right:110px;top:70px;width:300px;transform:rotate(3deg)"><img src="${img('black-live.png')}"></div>
   </div>`],

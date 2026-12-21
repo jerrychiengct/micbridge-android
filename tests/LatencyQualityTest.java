@@ -4,8 +4,8 @@ import java.util.*;
 public final class LatencyQualityTest {
     static void check(boolean condition,String message){if(!condition)throw new AssertionError(message);}
     static short[] render(short[] signal,int rate,int block){
-        SignalProcessor dsp=new SignalProcessor(rate);short[] input=new short[block],output=new short[block*2],result=new short[signal.length];
-        for(int at=0;at<signal.length;at+=block){int n=Math.min(block,signal.length-at);System.arraycopy(signal,at,input,0,n);dsp.process(input,n,output,2,false);for(int i=0;i<n;i++)result[at+i]=output[i*2];}return result;
+        SignalProcessor dsp=Fx.raw(rate);short[] input=new short[block],output=new short[block*2],result=new short[signal.length];
+        for(int at=0;at<signal.length;at+=block){int n=Math.min(block,signal.length-at);System.arraycopy(signal,at,input,0,n);dsp.process(input,n,output,2,false,EffectSettings.natural());for(int i=0;i<n;i++)result[at+i]=output[i*2];}return result;
     }
     public static void main(String[] args){
         check(AudioRoutePlan.rates(new int[]{44100,48000},new int[]{44100,48000},44100)[0]==44100,"Use a shared native rate");
@@ -52,7 +52,7 @@ public final class LatencyQualityTest {
             for(int block:new int[]{96,192,240,480,1920})check(Arrays.equals(baseline,render(signal,rate,block)),"Limiter independent of block boundaries: "+rate+" / "+block);
             for(short sample:baseline)check(Math.abs((int)sample)<=29490,"Causal limiter ceiling");
         }
-        short[] pulse={1000,1000,32767},out=new short[6];new SignalProcessor().process(pulse,3,out,1,false);
+        short[] pulse={1000,1000,32767},out=new short[6];Fx.raw(48000).process(pulse,3,out,1,false,EffectSettings.natural());
         check(out[0]==1000&&out[2]==1000,"Later peak does not attenuate earlier speech");
         System.out.println("PASS: native-rate/burst planning, 20,000 randomized bounded FIFO operations, stale capture recovery and smoothing, stable buffer tuning and failed-probe hysteresis; limiter block invariance and ceiling at 8–192 kHz.");
     }
