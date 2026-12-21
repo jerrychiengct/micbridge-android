@@ -1,14 +1,37 @@
-# MicBridge 1.0 teaser
+# MicBridge 1.0 teasers
 
-A 42-second, 16:9 motion-graphic teaser for investors and people trying the app. Black glass style, matching the app and GitHub page.
+Two motion-graphic cuts in the black glass style of the app and GitHub page. Both are silent.
 
-- **Watch:** [micbridge-teaser-v1.mp4](micbridge-teaser-v1.mp4) (1920×1080, 30 fps, H.264, silent)
-- **Preview and edit:** open [teaser.html](teaser.html) in a browser. Space pauses, arrow keys scrub.
-- **Render:** `node render.js sheet` for a contact sheet, `node render.js video 30` for the MP4, `node render.js video 30 music.m4a` to add a licensed music bed. Needs Playwright with Chromium and ffmpeg.
+| Cut | Viewer | Length | Files |
+| --- | --- | --- | --- |
+| App users | People who might try the app | 30 s | [9:16 for Reels/TikTok/Shorts](micbridge-teaser-users-9x16.mp4) (1080×1920) · [16:9](micbridge-teaser-users-16x9.mp4) (1920×1080) · source [teaser-users.html](teaser-users.html) |
+| Story | Investors and partners | 42 s | [16:9](micbridge-teaser-v1.mp4) (1920×1080) · source [teaser.html](teaser.html) |
+
+- **Preview and edit:** open the HTML file in a browser. Space pauses, arrow keys scrub. Add `?r=916` to `teaser-users.html` for the vertical layout.
+- **Render:** `node render.js sheet|video [page] [query] [fps] [music]`. Examples:
+  - `node render.js video teaser-users.html r=916` → `out/teaser-users-r916.mp4`
+  - `node render.js video teaser-users.html` → `out/teaser-users.mp4`
+  - `node render.js sheet teaser-users.html r=916` → `out/sheet.png` (12 frames)
+  - `node render.js video teaser-users.html r=916 30 music.m4a` adds a licensed music bed, trimmed with fades.
+  
+  Needs Playwright with Chromium and ffmpeg.
 
 Phone screens are the app's real code rendered with Robolectric (`docs/assets/github/renders/`), not captured on a phone.
 
-## Scenes
+## App-user cut (30 s)
+
+| # | Time | On screen | Motion |
+| --- | --- | --- | --- |
+| 1 | 0–4 s | "Speaking to a room? Don't **strain** your voice." | A strained red voice line relaxes |
+| 2 | 4–9 s | "Use the phone and speaker you already have." → IO mark → MicBridge | Mark assembles, LED lights |
+| 3 | 9–17 s | Live in three steps: choose mic and speaker · Start, it begins muted · Unmute and speak | Phone screen moves Ready → Muted → Live as each step lights; Bluetooth · wired · USB · phone speaker |
+| 4 | 17–22 s | New in 1.0: "No hum. Less squeal." Hum filter and Feedback guard, on from the start | Scan line cleans a noisy waveform |
+| 5 | 22–26 s | "17 voices." Lecture for class. Characters for fun. | Preset cards scroll; the centre card lights up |
+| 6 | 26–30 s | "Your voice, amplified." · Download free · Android 8+ · No account · No ads · GitHub link | Phone rises, fade to black |
+
+In the 9:16 cut the button and link sit above the bottom caption zone of Reels and TikTok.
+
+## Story cut (42 s)
 
 | # | Time | On screen | Motion |
 | --- | --- | --- | --- |

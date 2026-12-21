@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+  MicBridge 1.0 teaser, app-user cut, 30 s, silent.
+  teaser-users.html          -> 16:9, 1920x1080
+  teaser-users.html?r=916    -> 9:16, 1080x1920 (Reels, TikTok, Shorts)
+  Every visual is a pure function of global time: seek(t). Space pauses, arrows scrub.
+  Phone screens come from ../../docs/assets/github/renders/ (real app code, Robolectric renders).
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>MicBridge 1.0 · for app users</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000;height:100%;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#F5F5F7;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;overflow:hidden;flex:none;background:radial-gradient(110% 85% at 14% -4%,#26262c 0%,#0c0c0e 46%,#000 100%)}
+  .layer{position:absolute;inset:0;opacity:0}
+  .t{position:absolute}
+  .display{font-weight:300;letter-spacing:-.035em;line-height:1.04}
+  .eyebrow{letter-spacing:.32em;text-transform:uppercase;color:#8E8E96;font-weight:500}
+  .sub{color:#A4A4AC}
+  .live{color:#FF453A}
+  .chip{display:inline-block;padding:.5em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.025));color:#DCDCE1;margin:0 .25em .4em}
+  .phone{position:absolute;border-radius:9.5%/4.5%;padding:2.2%;background:linear-gradient(160deg,#3c3c42,#131315 40%,#0a0a0b 70%,#2b2b30);
+    box-shadow:0 50px 110px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.09) inset}
+  .phone .screen{position:relative;border-radius:8%/3.8%;overflow:hidden}
+  .phone img{display:block;width:100%}
+  .phone img+img{position:absolute;left:0;top:0}
+  .phone::after{content:"";position:absolute;inset:2.2%;border-radius:8%/3.8%;background:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,0) 32%);pointer-events:none}
+  .step{display:flex;align-items:center;gap:.7em;margin-bottom:.8em;color:#6E6E76}
+  .step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:1px solid rgba(255,255,255,.18);font-size:.8em;flex:none}
+  .step.on{color:#F5F5F7}
+  .step.on i{background:#F5F5F7;color:#0B0B0C;border-color:#F5F5F7}
+  .card{position:absolute;border-radius:28px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.02));padding:22px 28px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .card b{display:block;font-size:30px;font-weight:500}
+  .card span{display:block;font-size:21px;color:#9A9AA1;margin-top:6px}
+  .card.on{background:linear-gradient(180deg,#F5F5F7,#C9C9CF);color:#0B0B0C}
+  .card.on span{color:#3A3A40}
+  .btn{display:inline-block;padding:.55em 1.3em;border-radius:999px;background:linear-gradient(180deg,#FFFFFF,#D9D9DE);color:#0B0B0C;font-weight:500;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .grain{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 30%)}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+  #hud{position:fixed;left:12px;bottom:10px;font:12px/1.4 monospace;color:#666}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="silver" x1="0" y1="36" x2="0" y2="72" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E4E4E8"/><stop offset="1" stop-color="#9C9CA4"/></linearGradient>
+    <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.4"/></filter>
+  </defs></svg>
+
+  <!-- 1 · The pain -->
+  <div class="layer" id="s1">
+    <svg class="t" id="voiceSvg"><path id="voice" fill="none" stroke="#FF453A" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="t display" id="s1a">Speaking to a room?</div>
+    <div class="t display" id="s1b">Don’t <span class="live">strain</span> your voice.</div>
+  </div>
+
+  <!-- 2 · The idea, and the mark -->
+  <div class="layer" id="s2">
+    <div class="t display" id="s2a">Use the phone and speaker<br>you already have.</div>
+    <svg class="t" id="mark" viewBox="26 34 56 40">
+      <path id="capsule" fill="url(#silver)" fill-rule="evenodd" d="M30,43.5a5.5,5.5 0 0,1 11,0L41,64.5a5.5,5.5 0 0,1 -11,0Z M33.2,45a2.3,2.3 0 1,1 4.6,0a2.3,2.3 0 1,1 -4.6,0Z"/>
+      <circle id="ledglow" cx="35.5" cy="63" r="2.4" fill="#FF3B30" filter="url(#glow)"/>
+      <circle id="led" cx="35.5" cy="63" r="1.35" fill="#FF3B30"/>
+      <path id="ring" fill="url(#silver)" fill-rule="evenodd" d="M46.5,54a16,16 0 1,1 32,0a16,16 0 1,1 -32,0Z M51.1,54a11.4,11.4 0 1,1 22.8,0a11.4,11.4 0 1,1 -22.8,0Z"/>
+      <circle id="driver" cx="62.5" cy="54" r="3.6" fill="url(#silver)"/>
+    </svg>
+    <div class="t" id="word" style="font-weight:500;letter-spacing:-.01em">MicBridge</div>
+  </div>
+
+  <!-- 3 · Three steps -->
+  <div class="layer" id="s3">
+    <div class="t eyebrow" id="s3e">Live in three steps</div>
+    <div class="t" id="steps">
+      <div class="step" id="st1"><i>1</i>Choose your mic and speaker</div>
+      <div class="step" id="st2"><i>2</i>Start. It begins muted.</div>
+      <div class="step" id="st3"><i>3</i>Unmute and speak</div>
+    </div>
+    <div class="t sub" id="s3c">Bluetooth · wired · USB · phone speaker</div>
+    <div class="phone" id="p3"><div class="screen"><img data-src="black-ready.png"><img id="scrMuted" data-src="black-muted.png"><img id="scrLive" data-src="black-live.png"></div></div>
+  </div>
+
+  <!-- 4 · Clean sound -->
+  <div class="layer" id="s4">
+    <div class="t eyebrow" id="s4e">New in 1.0</div>
+    <div class="t display" id="s4a">No hum.<br>Less squeal.</div>
+    <div class="t sub" id="s4b">Hum filter and Feedback guard,<br>on from the start.</div>
+    <svg class="t" id="waveSvg"><line id="axis" stroke="rgba(255,255,255,.08)"/><path id="wave" fill="none" stroke="#F5F5F7" stroke-width="3" stroke-linejoin="round"/><rect id="scan" width="3" fill="#FF453A"/></svg>
+  </div>
+
+  <!-- 5 · Voices -->
+  <div class="layer" id="s5">
+    <div class="t display" id="s5a">17 voices.</div>
+    <div class="t sub" id="s5b">Lecture for class. Characters for fun.</div>
+    <div id="cards"></div>
+  </div>
+
+  <!-- 6 · Call to action -->
+  <div class="layer" id="s6">
+    <div class="phone" id="p6"><div class="screen"><img data-src="black-live.png"></div></div>
+    <svg class="t" id="m6" viewBox="26 34 56 40"><use href="#capsule"/><use href="#led"/><use href="#ring"/><use href="#driver"/></svg>
+    <div class="t display" id="h6">Your voice,<br>amplified<span class="live">.</span></div>
+    <div class="t" id="b6"><span class="btn">Download free</span></div>
+    <div class="t" id="c6"><span class="chip">Android 8+</span><span class="chip">No account</span><span class="chip">No ads</span></div>
+    <div class="t sub" id="u6">github.com/jerrychiengct/micbridge-android</div>
+  </div>
+
+  <div class="grain"></div><div class="vignette"></div>
+</div>
+<div id="hud"></div>
+
+<script>
+const PORTRAIT = new URLSearchParams(location.search).get('r') === '916';
+const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 1920 : 1080, DURATION = 30;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const life = (t, a, b, fi = .5, fo = .5) => Math.min(prog(t, a, a + fi), 1 - prog(t, b - fo, b));
+function rise(el, t, at, dur = .8, dist = 28) { const p = easeOut(prog(t, at, at + dur)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dist}px)`; return p; }
+
+/** place(id, landscape, portrait): {x, y, w, size, align} in stage pixels */
+function place(id, land, port) {
+  const o = PORTRAIT ? port : land, el = $(id);
+  if (o.x != null) el.style.left = o.x + 'px';
+  if (o.y != null) el.style.top = o.y + 'px';
+  if (o.w != null) { el.style.width = o.w + 'px'; if (el.tagName === 'svg') el.setAttribute('width', o.w); }
+  if (o.h != null && el.tagName === 'svg') el.setAttribute('height', o.h);
+  if (o.size != null) el.style.fontSize = o.size + 'px';
+  if (o.align) el.style.textAlign = o.align;
+}
+function layout() {
+  $('stage').style.width = W + 'px'; $('stage').style.height = H + 'px';
+  const C = { x: 0, w: W, align: 'center' };
+  // 1
+  place('voiceSvg', { x: 0, y: 0, w: W, h: H }, { x: 0, y: 0, w: W, h: H });
+  place('s1a', { x: 160, y: 340, size: 104 }, { ...C, y: 700, size: 96 });
+  place('s1b', { x: 160, y: 460, size: 104 }, { ...C, y: 820, size: 96 });
+  // 2
+  place('s2a', { ...C, y: 210, size: 76 }, { ...C, y: 520, size: 70 });
+  place('mark', { x: 760, y: 470, w: 400, h: 286 }, { x: 340, y: 850, w: 400, h: 286 });
+  place('word', { ...C, y: 790, size: 76 }, { ...C, y: 1180, size: 76 });
+  // 3
+  place('s3e', { x: 160, y: 300, size: 22 }, { ...C, y: 180, size: 22 });
+  place('steps', { x: 160, y: 360, size: 46 }, { x: 150, y: 250, size: 44 });
+  place('s3c', { x: 164, y: 700, size: 28 }, { ...C, y: 1660, size: 28 });
+  place('p3', { x: 1150, y: 70, w: 440 }, { x: 290, y: 540, w: 500 });
+  // 4
+  place('s4e', { x: 160, y: 220, size: 22 }, { ...C, y: 420, size: 22 });
+  place('s4a', { x: 160, y: 270, size: 112 }, { ...C, y: 480, size: 120 });
+  place('s4b', { x: 164, y: 540, size: 34 }, { ...C, y: 780, size: 36 });
+  place('waveSvg', { x: 900, y: 300, w: 860, h: 460 }, { x: 80, y: 1000, w: 920, h: 500 });
+  // 5
+  place('s5a', { x: 160, y: 360, size: 160 }, { ...C, y: 300, size: 150 });
+  place('s5b', { x: 164, y: 560, size: 34 }, { ...C, y: 500, size: 36 });
+  // 6
+  place('p6', { x: 1240, y: 120, w: 400 }, { x: 350, y: 130, w: 380 });
+  place('m6', { x: 160, y: 250, w: 120, h: 86 }, { x: 480, y: 990, w: 120, h: 86 });
+  place('h6', { x: 160, y: 370, size: 120 }, { ...C, y: 1090, size: 100 });
+  place('b6', { x: 160, y: 650, size: 40 }, { ...C, y: 1320, size: 42 });
+  place('c6', { x: 150, y: 780, size: 24 }, { ...C, y: 1430, size: 26 });
+  place('u6', { x: 164, y: 880, size: 26 }, { ...C, y: 1510, size: 26 });
+  const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.transform = window.RENDER ? '' : `scale(${s})`;
+}
+
+const SCENES = [['s1', 0, 4.4], ['s2', 4, 9.4], ['s3', 9, 17.4], ['s4', 17, 22.4], ['s5', 22, 26.4], ['s6', 26, 30.01]];
+const PRESETS = [['Lecture', 'Clear, steady speech'], ['Studio Speech', 'Balanced dialogue'], ['Warm Narrator', 'Warm storytelling'], ['Broadcast', 'Radio presence'], ['Vigilante', 'Deep, gritty hero'], ['Cyber Pilot', 'Sci-fi character'], ['Synthetic Overlord', 'Metallic layers'], ['Cinematic', 'Deep trailer texture']];
+const cards = PRESETS.map(([b, s]) => { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<b>${b}</b><span>${s}</span>`; d.style.width = '440px'; $('cards').appendChild(d); return d; });
+
+function voicePath(t) {
+  const reveal = easeInOut(prog(t, .1, 2.6)), y0 = PORTRAIT ? 1150 : 760, n = 240; let d = '';
+  for (let i = 0; i <= n; i++) {
+    const u = i / n; if (u > reveal) break;
+    // the line starts strained and jagged, then relaxes into an even voice
+    const strain = 1 - prog(t, 2.2, 3.8) * .7;
+    const env = Math.max(0, Math.sin(u * Math.PI * 7.3)) * Math.sin(u * Math.PI);
+    const y = y0 + env * 52 * Math.sin(u * 95 + t * 6) * Math.cos(u * 31) * (.4 + .6 * strain) + Math.sin(u * 600 + t * 20) * 6 * strain * env;
+    d += (i ? 'L' : 'M') + (u * W).toFixed(1) + ' ' + y.toFixed(1);
+  }
+  return d;
+}
+function cleanPath(t, w, h) {
+  const scan = easeInOut(prog(t, 18.6, 21.6)), n = 480, mid = h / 2; let d = '';
+  for (let i = 0; i <= n; i++) {
+    const u = i / n;
+    const speech = Math.max(0, Math.sin(u * Math.PI * 6)) ** 1.5 * Math.sin(u * 300) * Math.cos(u * 53) * h * .27;
+    const hum = Math.sin(u * 2 * Math.PI * 10) * h * .09;
+    const squeal = Math.sin(u * 640) * h * .33 * Math.exp(-Math.pow((u - .68) / .08, 2));
+    const y = mid - (speech + (u < scan ? 0 : hum + squeal));
+    d += (i ? 'L' : 'M') + (u * w).toFixed(1) + ' ' + y.toFixed(1);
+  }
+  return [d, scan];
+}
+
+function seek(t) {
+  t = clamp(t, 0, DURATION);
+  for (const [id, a, b] of SCENES) $(id).style.opacity = life(t, a, b);
+
+  // 1 · pain
+  $('voice').setAttribute('d', voicePath(t));
+  rise($('s1a'), t, .5); rise($('s1b'), t, 1.5);
+
+  // 2 · idea and mark
+  rise($('s2a'), t, 4.4);
+  const cap = easeOut(prog(t, 5.4, 6.1));
+  $('capsule').style.transform = `translateY(${(1 - cap) * -14}px)`; $('capsule').style.opacity = cap;
+  const ring = easeOut(prog(t, 5.8, 6.8));
+  $('ring').style.opacity = ring; $('ring').style.transformOrigin = '62.5px 54px'; $('ring').style.transform = `scale(${.6 + .4 * ring}) rotate(${(1 - ring) * -90}deg)`;
+  $('driver').style.opacity = easeOut(prog(t, 6.3, 6.8));
+  const led = prog(t, 6.9, 7.1); $('led').style.opacity = led; $('ledglow').style.opacity = led * (.55 + .25 * Math.sin(t * 5));
+  rise($('word'), t, 7.3, .7);
+  $('mark').style.transform = `scale(${1 + prog(t, 5, 9.4) * .05})`;
+
+  // 3 · steps: the phone screen follows the step
+  rise($('s3e'), t, 9.3); rise($('s3c'), t, 10.2);
+  const ph = easeOut(prog(t, 9.2, 10.6));
+  $('p3').style.opacity = ph;
+  $('p3').style.transform = PORTRAIT ? `translateY(${(1 - ph) * 140 - prog(t, 10.6, 17.4) * 20}px)` : `translateX(${(1 - ph) * 160 - prog(t, 10.6, 17.4) * 24}px) rotate(${(1 - ph) * 5 + 2}deg)`;
+  const step = t < 12 ? 1 : t < 14.4 ? 2 : 3;
+  for (const n of [1, 2, 3]) { const el = $('st' + n); el.classList.toggle('on', n === step); el.style.opacity = prog(t, 9.6 + n * .25, 10.2 + n * .25); }
+  $('scrMuted').style.opacity = prog(t, 12, 12.4); $('scrLive').style.opacity = prog(t, 14.4, 14.8);
+
+  // 4 · clean sound
+  rise($('s4e'), t, 17.3); rise($('s4a'), t, 17.5); rise($('s4b'), t, 18.1);
+  const ws = $('waveSvg'), w = +ws.getAttribute('width'), h = +ws.getAttribute('height');
+  const [wave, scan] = cleanPath(t, w, h);
+  $('wave').setAttribute('d', wave); $('wave').style.opacity = prog(t, 17.6, 18.3);
+  $('axis').setAttribute('x2', w); $('axis').setAttribute('y1', h / 2); $('axis').setAttribute('y2', h / 2);
+  $('scan').setAttribute('x', (scan * w).toFixed(1)); $('scan').setAttribute('y', 10); $('scan').setAttribute('height', h - 20);
+  $('scan').style.opacity = scan > 0 && scan < 1 ? 1 : 0;
+
+  // 5 · voices conveyor
+  rise($('s5a'), t, 22.3); rise($('s5b'), t, 22.8);
+  const flow = (t - 22) * 130;
+  cards.forEach((c, i) => {
+    let x, y, focus;
+    if (PORTRAIT) { x = 320 + (i % 2) * 0; y = 900 + i * 150 - flow * 1.6; focus = Math.abs(y + 50 - 1050) < 75; c.style.left = '320px'; }
+    else { y = 270 + i * 150 - flow; focus = Math.abs(y + 50 - 540) < 75; c.style.left = (1240 + (i % 2) * 60) + 'px'; }
+    c.style.top = y + 'px';
+    const top = PORTRAIT ? 560 : -60, bottom = PORTRAIT ? 1600 : 1000;
+    c.style.opacity = clamp(Math.min((y - top) / 200, (bottom - y) / 200)) * prog(t, 22.2, 22.8);
+    c.classList.toggle('on', focus); c.style.transform = `scale(${focus ? 1.06 : 1})`;
+  });
+
+  // 6 · call to action
+  const e = easeOut(prog(t, 26.2, 27.4));
+  $('p6').style.opacity = e; $('p6').style.transform = `translateY(${(1 - e) * 90}px) rotate(${PORTRAIT ? 0 : 3}deg)`;
+  rise($('m6'), t, 26.4); rise($('h6'), t, 26.7); rise($('b6'), t, 27.5); rise($('c6'), t, 28.0); rise($('u6'), t, 28.3);
+  $('b6').style.transform += ` scale(${1 + Math.max(0, Math.sin((t - 28.2) * 3)) * .03 * prog(t, 28.2, 28.6)})`;
+  $('stage').style.filter = `brightness(${1 - prog(t, 29.5, 30)})`;
+  $('hud').textContent = t.toFixed(2) + ' s';
+}
+
+layout();
+const ASSET_BASE = window.ASSET_BASE || '../../docs/assets/github/renders/';
+const imgs = [...document.querySelectorAll('img[data-src]')];
+window.ready = Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; i.src = ASSET_BASE + i.dataset.src; })));
+window.seek = seek; window.DURATION = DURATION; window.SIZE = [W, H];
+addEventListener('resize', layout);
+if (!window.RENDER) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = reduce ? 29 : 0, playing = !reduce, last = performance.now();
+  addEventListener('keydown', ev => { if (ev.code === 'Space') playing = !playing; if (ev.code === 'ArrowRight') t += 1; if (ev.code === 'ArrowLeft') t -= 1; t = clamp(t, 0, DURATION); seek(t); });
+  window.ready.then(() => { seek(t); requestAnimationFrame(function tick(now) { if (playing) { t += (now - last) / 1000; if (t > DURATION) t = 0; seek(t); } last = now; requestAnimationFrame(tick); }); });
+} else $('hud').style.display = 'none';
+</script>
+</body>
+</html>
