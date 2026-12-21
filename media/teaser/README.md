@@ -31,6 +31,23 @@ Phone screens are the app's real code rendered with Robolectric (`docs/assets/gi
 
 In the 9:16 cut the button and link sit above the bottom caption zone of Reels and TikTok.
 
+### Voiceover script (not recorded)
+
+About 55 words, calm and warm, like telling a colleague about a handy tool. Each line starts at the time shown and must end before the next one.
+
+| Start | Line | Delivery |
+| --- | --- | --- |
+| 0.3 s | Speaking to a room? Don't strain your voice. | Easy, a little knowing. Light stress on "strain". |
+| 4.5 s | MicBridge turns the phone and speaker you already have into a live mic. | Friendly, matter of fact. |
+| 9.5 s | Pick your mic and speaker. … Press Start. It begins muted. … Unmute, and speak. | Slow, a beat between each step, timed to the numbers lighting up (9.5 s, 12 s, 14.5 s). |
+| 17.5 s | Version one point oh filters out hum, and guards against feedback. | Confident. |
+| 22.5 s | Seventeen voices, from lecture to fun characters. | A small smile on "fun characters". |
+| 26.5 s | MicBridge. … Your voice, amplified. Free on Android. | Slow and settled. End by 29.5 s. |
+
+Every line matches the shipped app.
+
+**Recording:** a quiet, soft-furnished room; phone or mic about a hand's width from the mouth, slightly to the side; record the whole script three times in one WAV or M4A file; leave 2 s of silence at the start. Send the file and I will cut each line to its time, place it over a ducked music bed, and render both formats.
+
 ## Story cut (42 s)
 
 | # | Time | On screen | Motion |
