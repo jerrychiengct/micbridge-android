@@ -1,10 +1,10 @@
 # MicBridge 1.0 teasers
 
-Two motion-graphic cuts in the black glass style of the app and GitHub page. Both are silent.
+Two motion-graphic cuts in the black glass style of the app and GitHub page. The app-user cut has an AI voiceover (see below); the story cut is silent.
 
 | Cut | Viewer | Length | Files |
 | --- | --- | --- | --- |
-| App users | People who might try the app | 30 s | [9:16 for Reels/TikTok/Shorts](micbridge-teaser-users-9x16.mp4) (1080×1920) · [16:9](micbridge-teaser-users-16x9.mp4) (1920×1080) · source [teaser-users.html](teaser-users.html) |
+| App users | People who might try the app | 30 s, voiceover | [9:16 for Reels/TikTok/Shorts](micbridge-teaser-users-9x16.mp4) (1080×1920) · [16:9](micbridge-teaser-users-16x9.mp4) (1920×1080) · source [teaser-users.html](teaser-users.html) |
 | Story | Investors and partners | 42 s | [16:9](micbridge-teaser-v1.mp4) (1920×1080) · source [teaser.html](teaser.html) |
 
 - **Preview and edit:** open the HTML file in a browser. Space pauses, arrow keys scrub. Add `?r=916` to `teaser-users.html` for the vertical layout.
@@ -13,6 +13,7 @@ Two motion-graphic cuts in the black glass style of the app and GitHub page. Bot
   - `node render.js video teaser-users.html` → `out/teaser-users.mp4`
   - `node render.js sheet teaser-users.html r=916` → `out/sheet.png` (12 frames)
   - `node render.js video teaser-users.html r=916 30 music.m4a` adds a licensed music bed, trimmed with fades.
+  - The voiceover must not get those music fades (they would swallow the first and last lines), so after rendering put it on unchanged: `ffmpeg -i out/teaser-users-r916.mp4 -i voiceover-users.m4a -map 0:v -map 1:a -c copy -t 30 -movflags +faststart micbridge-teaser-users-9x16.mp4` (same for `out/teaser-users.mp4` → `micbridge-teaser-users-16x9.mp4`).
   
   Needs Playwright with Chromium and ffmpeg.
 
@@ -31,9 +32,13 @@ Phone screens are the app's real code rendered with Robolectric (`docs/assets/gi
 
 In the 9:16 cut the button and link sit above the bottom caption zone of Reels and TikTok.
 
-### Voiceover script (not recorded)
+### Voiceover script (generated with ElevenLabs: voice "Andrew – Calm, Warm & Authoritative", model Flash v2.5)
 
 About 55 words, calm and warm, like telling a colleague about a handy tool. Each line starts at the time shown and must end before the next one.
+
+The voiceover in both MP4s and in `voiceover-users.m4a` is AI text-to-speech from ElevenLabs, voice **Andrew – Calm, Warm & Authoritative**, model **`eleven_flash_v2_5`** (Flash v2.5, the cheapest model). Each line, and each of the three steps in line 3, was generated as its own clip, placed at its start time on a 30 s track with ffmpeg (`adelay` + `amix`, `normalize=0`) and loudness-normalized to −16 LUFS. Timing changes from the table: "Press Start. It begins muted." is sped up 1.05× to end before 14.5 s; the last line has the pause after "MicBridge." shortened, is sped up 1.1×, and starts at 26.0 s instead of 26.5 s so it ends at 29.4 s, before the fade to black.
+
+> **Licence:** ElevenLabs free-plan audio must be credited to ElevenLabs (for example "Voice: ElevenLabs") and is not licensed for commercial use. Before using this voiceover in ads or other commercial promotion, regenerate or license it on a paid ElevenLabs plan (or replace it with your own recording).
 
 | Start | Line | Delivery |
 | --- | --- | --- |
@@ -46,7 +51,7 @@ About 55 words, calm and warm, like telling a colleague about a handy tool. Each
 
 Every line matches the shipped app.
 
-**Recording:** a quiet, soft-furnished room; phone or mic about a hand's width from the mouth, slightly to the side; record the whole script three times in one WAV or M4A file; leave 2 s of silence at the start. Send the file and I will cut each line to its time, place it over a ducked music bed, and render both formats.
+**Recording your own voice instead:** a quiet, soft-furnished room; phone or mic about a hand's width from the mouth, slightly to the side; record the whole script three times in one WAV or M4A file; leave 2 s of silence at the start. Send the file and I will cut each line to its time, place it over a ducked music bed, and render both formats.
 
 ## Story cut (42 s)
 
