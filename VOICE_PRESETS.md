@@ -1,4 +1,4 @@
-# Original voice presets — MicBridge 0.7.0 Preview
+# Original voice presets
 
 This collection uses MicBridge's own DSP code and tuning values. No paid preset pack, commercial engine, AI voice model or proprietary plug-in is included. The professional guidance below informed the choice of processors; these settings are our original implementation, not extracted iZotope presets or claims of equivalent studio quality.
 

@@ -21,6 +21,9 @@ public final class AudioEngine {
     private volatile float gain = 1f;
     private boolean preferFast=true;
     private volatile boolean calibrationRequested;
+    private volatile boolean humFilter=true,feedbackGuard=true;
+    /** Hum filter and feedback guard; may change during a session. */
+    public void setCleaning(boolean hum,boolean guard){humFilter=hum;feedbackGuard=guard;}
     public void setPreferFast(boolean fast){if(!running)preferFast=fast;}
     public void calibrate(){if(running){muted=true;calibrationRequested=true;}}
     private volatile EffectSettings effects = EffectSettings.natural();
@@ -164,6 +167,7 @@ public final class AudioEngine {
                     for(int n=0;n<count;n++){double value=monoCapture[n]/32768.0;calibrationPower+=value*value;calibrationSum+=value;}calibrationFrames+=count;
                     if(calibrationFrames>=rate*3L/2){double mean=calibrationSum/calibrationFrames;float noise=(float)Math.sqrt(Math.max(0,calibrationPower/calibrationFrames-mean*mean));dsp.setNoiseFloor(noise);calibrating=false;final float measured=noise;main.post(()->{if(running)listener.onCalibration(measured);});}
                 }
+                dsp.setCleaning(humFilter,feedbackGuard);
                 float peak=dsp.process(monoCapture,count,playback,gain,muted||!verified||calibrating,effects);
                 int offset = 0;
                 while (running && offset < count * 2) {
@@ -182,7 +186,8 @@ public final class AudioEngine {
                     lastUnderruns=underruns;
                     String health="Processing blocks: "+Math.round(block*1000f/rate)+" ms • app output buffer: "+Math.round(player.getBufferSizeInFrames()*1000f/rate)+" ms\n"+
                         "Capture backlog trimmed: "+Math.round(pending.discardedFrames()*1000.0/rate)+" ms total • output underruns: "+underruns+"\n"+
-                        "Android fast path: "+(player.getPerformanceMode()==AudioTrack.PERFORMANCE_MODE_LOW_LATENCY?"active":"unavailable")+" • capture buffer: "+Math.round(recorder.getBufferSizeInFrames()*1000f/rate)+" ms\nBluetooth and hardware delay are additional; these are not total measured latency.";
+                        "Android fast path: "+(player.getPerformanceMode()==AudioTrack.PERFORMANCE_MODE_LOW_LATENCY?"active":"unavailable")+" • capture buffer: "+Math.round(recorder.getBufferSizeInFrames()*1000f/rate)+" ms\n"+
+                        "Hum filter: "+(humFilter?"on":"off")+" • feedback guard: "+(!feedbackGuard?"off":dsp.feedbackNotches()==0?"listening":dsp.feedbackNotches()+" tone(s) removed"+(dsp.feedbackGuardGain()<1?", level lowered "+Math.round(-20*Math.log10(dsp.feedbackGuardGain()))+" dB":""))+"\nBluetooth and hardware delay are additional; these are not total measured latency.";
                     main.post(()->{if(running)listener.onAudioHealth(health);});
                 }
                 if (now - lastMeter >= 100) {

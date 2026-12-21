@@ -1,10 +1,10 @@
 # Contributing to MicBridge
 
-Thank you for helping improve live speech and creative voice tools. Android developers, audio engineers, designers and beta testers are welcome.
+Thank you for helping improve live speech and creative voice tools. Android developers, audio engineers, designers and testers are welcome.
 
 ## Start a conversation
 
-This is an independent public beta project by Jerry Chieng Chin Tung. Use the issue forms for bugs, ideas or hardware reports, or email **[jerrychiengchintung@gmail.com](mailto:jerrychiengchintung@gmail.com?subject=MicBridge%20collaboration)** with your proposed contribution.
+This is an independent project by Jerry Chieng Chin Tung. Use the issue forms for bugs, ideas or hardware reports, or email **[jerrychiengchintung@gmail.com](mailto:jerrychiengchintung@gmail.com?subject=MicBridge%20collaboration)** with your proposed contribution.
 
 Describe the problem or user benefit, your proposed approach and the kind of help you can provide. Discuss large architectural changes before implementing them.
 

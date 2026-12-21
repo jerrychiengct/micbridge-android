@@ -1,8 +1,8 @@
-# Screen-lock sessions — 0.7.0 Preview
+# Screen-lock sessions
 
 ## Use it
 
-1. Update the installed 0.6.0 Preview with the 0.7.0 APK. It uses the same preview package and signing certificate.
+1. Install MicBridge 1.0.0 ([Installation](INSTALLATION.md)).
 2. Allow Microphone and, for connected Bluetooth information on Android 12+, Nearby devices. On Android 13+, allow Notifications for lock-screen and notification-tray controls.
 3. While MicBridge is visible, choose your microphone and speaker, then Start session. The microphone listens but output stays muted until the actual selected routes are verified.
 4. Calibrate in quiet if desired, then Unmute. You can lock the screen or switch apps while this explicit session is active.
