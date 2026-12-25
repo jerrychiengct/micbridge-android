@@ -119,3 +119,12 @@ A stickman says "Good morning, everyone!"; red pulses carry his voice along the 
 - Bahasa Malaysia (sempoi), add `lang=ms`: [dengan mic wireless](micbridge-how-it-works-ms-mic.mp4) · [phone jadi mic](micbridge-how-it-works-ms-phone.mp4). He says "Hai semua, selamat pagi!"; steps read "Pair mic dan speaker, tekan Start / Cakap je kat mic kecik tu / MicBridge hantar suara ke speaker" (phone version: "Buka MicBridge, tekan Start / Cakap terus kat phone / Suara keluar kat speaker. Padu!").
 
 The stickman is a jointed rig (bending knees and elbows) animated with the classic principles: he walks in with a bouncing stride and swinging arms, settles with a small squash, looks down to press Start, crouches before raising the mic (anticipation), lifts it on an arc that slightly overshoots, nods and gestures with an open palm while talking, blinks, does a wide-eyed double take and a squash-and-stretch hop when his voice comes out of the speaker, then lowers the mic and gives a thumbs-up with follow-through. The speaker squashes slightly on each beat.
+
+## Short story (22 s, silent)
+
+Source [story-short.html](story-short.html) (`?lang=ms` for Bahasa Malaysia). [Bahasa Malaysia](micbridge-story-short-ms.mp4) · [English](micbridge-story-short.mp4).
+
+1. **0–6 s, product intros:** a tiny wireless mic, then a portable speaker, each with a slow push-in, a light sweep, a floor reflection and a title ("Mic wireless kecik", "Speaker mudah alih"). Both are generic, unbranded designs.
+2. **6–10 s:** the stickman walks to a side table, notices the mic, bends and picks it up, then lifts it to his mouth.
+3. **10–19 s:** the phone running MicBridge goes Live, and his voice travels mic → phone → speaker ("MicBridge kat phone sambungkan mic ke speaker"). He does a double take and a little hop when the speaker plays his voice, then gives a thumbs-up.
+4. **19–22 s:** end card.
