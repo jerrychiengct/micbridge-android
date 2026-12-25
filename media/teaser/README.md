@@ -109,3 +109,10 @@ About 75 words, fits 42 s at a calm pace. Approve or change it before recording.
 6. **Formats.** 16:9 for decks and YouTube; 9:16 for Reels and TikTok; 1:1 for feeds; 15 s and 30 s cut-downs.
 7. **Call to action.** A landing page or form if you have one, and confirm the public email shown on the end card.
 8. **Partner logos** only with written permission.
+
+## How it works (14 s, silent)
+
+A stickman says "Good morning, everyone!"; red pulses carry his voice along the path and the speaker plays it loud. Source [how-it-works.html](how-it-works.html).
+
+- [With a wireless mic](micbridge-how-it-works-mic.mp4): small clip-on mic → phone running MicBridge → Bluetooth speaker (`node render.js video how-it-works.html v=mic`).
+- [Phone as the mic](micbridge-how-it-works-phone.mp4): phone with MicBridge → Bluetooth speaker (`v=phone`).

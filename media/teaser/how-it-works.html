@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--
+  MicBridge "how it works" explainer, 14 s, 1920x1080, silent.
+  A stickman speaks; the voice goes into a mic, through MicBridge on the phone, and out of a Bluetooth speaker.
+  ?v=mic   (default) a small wireless clip-on mic in his hand, phone on a stand
+  ?v=phone the phone itself is the mic
+  Render: node render.js video how-it-works.html v=mic   /   v=phone
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicBridge how it works</title>
+<style>
+  html,body{margin:0;background:#000;height:100%;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+  #stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center;
+    background:radial-gradient(110% 85% at 14% -4%,#26262c 0%,#0c0c0e 46%,#000 100%)}
+  svg{position:absolute;inset:0}
+  text{fill:#F5F5F7}
+  .lbl{font-size:30px;fill:#A4A4AC;text-anchor:middle}
+  .cap{font-size:46px;font-weight:300;text-anchor:middle;letter-spacing:-.01em}
+  .say{font-size:40px;font-weight:400;text-anchor:middle}
+  #hud{position:fixed;left:12px;bottom:10px;font:12px monospace;color:#666}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#E4E4E8"/><stop offset="1" stop-color="#9C9CA4"/></linearGradient>
+    <radialGradient id="cone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a3a40"/><stop offset=".7" stop-color="#1a1a1e"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient>
+    <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter>
+    <clipPath id="scrClip"><rect id="scrClipRect" rx="14"/></clipPath>
+  </defs>
+
+  <!-- title -->
+  <g id="title"><text class="cap" x="960" y="500" style="font-size:84px">How MicBridge works</text>
+    <text class="lbl" x="960" y="570" id="sub"></text></g>
+
+  <!-- floor -->
+  <line id="floor" x1="160" y1="840" x2="1760" y2="840" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+
+  <!-- links: dashed wireless paths -->
+  <path id="link1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <path id="link2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <text id="l1t" class="lbl" style="font-size:24px">wireless</text>
+  <text id="l2t" class="lbl" style="font-size:24px">Bluetooth</text>
+  <g id="pulses"></g>
+
+  <!-- table + stand for the phone (mic version) -->
+  <g id="table"><rect x="860" y="740" width="200" height="14" rx="7" fill="#2a2a30"/><rect x="954" y="754" width="12" height="86" fill="#2a2a30"/>
+    <path d="M935 740 L960 700 L985 740Z" fill="#3a3a42"/></g>
+
+  <!-- phone (moved per version) -->
+  <g id="phone">
+    <rect id="phBody" rx="22" fill="#111" stroke="#9C9CA4" stroke-width="3"/>
+    <g clip-path="url(#scrClip)"><image id="scrReady" preserveAspectRatio="xMidYMid slice"/><image id="scrLive" preserveAspectRatio="xMidYMid slice" opacity="0"/></g>
+    <circle id="tap" r="0" fill="rgba(255,255,255,.35)"/>
+  </g>
+
+  <!-- speaker -->
+  <g id="speaker" transform="translate(1500 600)">
+    <g id="rings"></g>
+    <rect x="-120" y="-160" width="240" height="400" rx="40" fill="#1b1b20" stroke="url(#silver)" stroke-width="4"/>
+    <circle id="woof" cx="0" cy="110" r="78" fill="url(#cone)" stroke="#555" stroke-width="3"/>
+    <circle id="woofC" cx="0" cy="110" r="24" fill="url(#silver)"/>
+    <circle cx="0" cy="-70" r="40" fill="url(#cone)" stroke="#555" stroke-width="3"/>
+    <circle cx="0" cy="-70" r="12" fill="url(#silver)"/>
+    <circle id="btLed" cx="0" cy="-135" r="6" fill="#0A84FF"/>
+  </g>
+
+  <!-- stickman -->
+  <g id="man" stroke="#F5F5F7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="420" cy="420" r="56"/>
+    <ellipse id="mouth" cx="450" cy="440" rx="12" ry="2" fill="#F5F5F7" stroke="none"/>
+    <circle cx="440" cy="408" r="5" fill="#F5F5F7" stroke="none"/>
+    <path d="M420 476 L420 660"/>
+    <path d="M420 660 L370 840 M420 660 L470 840"/>
+    <path d="M420 520 L350 610 L330 680"/>
+    <path id="arm" d=""/>
+  </g>
+
+  <!-- small wireless clip mic (mic version) -->
+  <g id="mic">
+    <rect x="-18" y="-34" width="36" height="62" rx="12" fill="url(#silver)"/>
+    <circle cx="0" cy="-16" r="9" fill="#2a2a30"/>
+    <circle id="micLed" cx="0" cy="12" r="3.5" fill="#FF3B30"/>
+    <rect x="-10" y="28" width="20" height="10" rx="3" fill="#9C9CA4"/>
+  </g>
+
+  <!-- voice wave from mouth -->
+  <g id="voice" fill="none" stroke="#FF453A" stroke-width="4" stroke-linecap="round"></g>
+
+  <!-- labels -->
+  <text id="lbMic" class="lbl"></text>
+  <text id="lbPhone" class="lbl"></text>
+  <text id="lbSpk" class="lbl" x="1500" y="900">Bluetooth speaker</text>
+
+  <!-- speech -->
+  <text id="sayQuiet" class="say" style="font-size:30px;fill:#8E8E96">“Good morning, everyone!”</text>
+  <text id="sayLoud" class="say" x="1500" y="330" style="font-size:58px;font-weight:600">“Good morning, everyone!”</text>
+
+  <!-- step caption -->
+  <text id="step" class="cap" x="960" y="1000"></text>
+
+  <!-- end card -->
+  <g id="end"><text class="cap" x="960" y="500" style="font-size:96px">MicBridge</text>
+    <text class="cap" x="960" y="580" style="fill:#A4A4AC">Your voice, amplified<tspan fill="#FF453A">.</tspan></text>
+    <text class="lbl" x="960" y="650">Free on Android · github.com/jerrychiengct/micbridge-android</text></g>
+</svg>
+</div>
+<div id="hud"></div>
+
+<script>
+const PHONE = new URLSearchParams(location.search).get('v') === 'phone';
+const W = 1920, H = 1080, DURATION = 14;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const fade = (t, a, b, c, d) => Math.min(ease(prog(t, a, b)), 1 - ease(prog(t, c, d)));
+const attr = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+const NS = 'http://www.w3.org/2000/svg';
+
+// geometry per version
+const MOUTH = [462, 440];
+const P = PHONE
+  ? { phone: { x: 478, y: 380, w: 74, h: 160 }, src: [515, 420], hand: [505, 520] }
+  : { phone: { x: 905, y: 545, w: 110, h: 238 }, src: [500, 452], hand: [500, 490] };
+const SPK = [1500, 520];
+$('sub').textContent = PHONE ? 'Version 2 · your phone is the mic' : 'Version 1 · with a wireless mic';
+$('table').style.display = PHONE ? 'none' : '';
+$('mic').style.display = PHONE ? 'none' : '';
+$('mic').setAttribute('transform', `translate(${P.src[0]} ${P.src[1] + 12}) rotate(-12)`);
+$('arm').setAttribute('d', `M420 520 L520 600 L${P.hand[0]} ${P.hand[1]}`);
+const ph = P.phone;
+attr($('phBody'), { x: ph.x, y: ph.y, width: ph.w, height: ph.h, rx: ph.w * .18 });
+const pad = ph.w * .06, sw = ph.w - 2 * pad, shh = ph.h - 2 * pad;
+for (const id of ['scrReady', 'scrLive']) attr($(id), { x: ph.x + pad, y: ph.y + pad, width: sw, height: shh });
+attr($('scrClipRect'), { x: ph.x + pad, y: ph.y + pad, width: sw, height: shh, rx: ph.w * .13 });
+const phC = [ph.x + ph.w / 2, ph.y + ph.h / 2];
+if (PHONE) $('phone').setAttribute('transform', `rotate(-8 ${phC[0]} ${phC[1]})`);
+
+// signal path: source → (phone) → speaker
+const legs = PHONE ? [[P.src, SPK]] : [[[P.src[0] + 20, P.src[1] - 10], [phC[0], ph.y - 10]], [[phC[0] + 20, ph.y - 10], SPK]];
+const curve = ([a, b]) => { const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - 170; return { d: `M${a[0]} ${a[1]} Q${mx} ${my} ${b[0]} ${b[1]}`, a, b, c: [mx, my] }; };
+const C = legs.map(curve);
+$('link1').setAttribute('d', C[0].d);
+if (C[1]) $('link2').setAttribute('d', C[1].d); else { $('link2').style.display = 'none'; $('l2t').style.display = 'none'; }
+const mid = c => [.25 * c.a[0] + .5 * c.c[0] + .25 * c.b[0], .25 * c.a[1] + .5 * c.c[1] + .25 * c.b[1]];
+const m0 = mid(C[0]); attr($('l1t'), { x: m0[0], y: m0[1] - 18 }); $('l1t').textContent = PHONE ? 'Bluetooth' : 'wireless';
+if (C[1]) { const m1 = mid(C[1]); attr($('l2t'), { x: m1[0], y: m1[1] - 18 }); }
+const qpt = (c, u) => [(1 - u) ** 2 * c.a[0] + 2 * (1 - u) * u * c.c[0] + u * u * c.b[0], (1 - u) ** 2 * c.a[1] + 2 * (1 - u) * u * c.c[1] + u * u * c.b[1]];
+const along = u => { const n = C.length, i = Math.min(n - 1, Math.floor(u * n)); return qpt(C[i], u * n - i); };
+
+// labels
+if (PHONE) { attr($('lbMic'), { x: 420, y: 900 }); $('lbMic').textContent = 'You + phone with MicBridge'; $('lbPhone').style.display = 'none'; }
+else { attr($('lbMic'), { x: 420, y: 900 }); $('lbMic').textContent = 'You + wireless mic'; attr($('lbPhone'), { x: 960, y: 900 }); $('lbPhone').textContent = 'Phone running MicBridge'; }
+attr($('sayQuiet'), { x: 470, y: 320 });
+
+const pulses = Array.from({ length: 14 }, () => { const c = document.createElementNS(NS, 'circle'); attr(c, { r: 9, fill: '#FF453A' }); $('pulses').appendChild(c); return c; });
+const rings = Array.from({ length: 4 }, () => { const c = document.createElementNS(NS, 'circle'); attr(c, { cx: 0, cy: 40, fill: 'none', stroke: '#F5F5F7', 'stroke-width': 4 }); $('rings').appendChild(c); return c; });
+const arcs = Array.from({ length: 3 }, () => { const p = document.createElementNS(NS, 'path'); $('voice').appendChild(p); return p; });
+
+const STEPS = PHONE
+  ? [[3.0, 5.0, '1 · Open MicBridge and press Start'], [5.0, 8.0, '2 · Speak into your phone'], [8.0, 11.2, '3 · Your voice comes out of the speaker']]
+  : [[3.0, 5.0, '1 · Pair the mic and speaker, press Start'], [5.0, 8.0, '2 · Speak into the small mic'], [8.0, 11.2, '3 · MicBridge sends it to the speaker']];
+
+function seek(t) {
+  $('title').style.opacity = fade(t, 0, .6, 1.6, 2.2);
+  const scene = fade(t, 2.0, 2.8, 11.3, 11.9);
+  for (const id of ['floor', 'man', 'speaker', 'phone', 'table', 'mic', 'lbMic', 'lbPhone', 'lbSpk', 'link1', 'link2', 'l1t', 'l2t', 'pulses', 'voice']) $(id).style.opacity = scene;
+  $('link1').style.opacity = scene * ease(prog(t, 3.6, 4.4)); $('link2').style.opacity = scene * ease(prog(t, 3.6, 4.4));
+  $('l1t').style.opacity = $('l2t').style.opacity = scene * ease(prog(t, 3.8, 4.6));
+  // tap Start → live
+  const tapU = prog(t, 3.4, 4.0);
+  attr($('tap'), { cx: phC[0], cy: ph.y + ph.h * .86, r: tapU > 0 && tapU < 1 ? ph.w * .5 * tapU : 0 });
+  $('tap').style.opacity = 1 - tapU;
+  $('scrLive').setAttribute('opacity', ease(prog(t, 3.8, 4.2)));
+  $('btLed').style.opacity = t > 4 ? .6 + .4 * Math.sin(t * 6) : .25;
+  $('micLed').setAttribute('fill', t > 4 ? '#30D158' : '#FF3B30');
+  // speaking 5.0–10.6
+  const talk = t > 5 && t < 10.6;
+  const amp = talk ? Math.max(0, Math.sin(t * 13)) * (.6 + .4 * Math.sin(t * 3.1)) : 0;
+  $('mouth').setAttribute('ry', 2 + amp * 11);
+  arcs.forEach((p, i) => {
+    const u = ((t * 1.6) + i / 3) % 1, r = 20 + u * 40;
+    const [x, y] = MOUTH;
+    p.setAttribute('d', `M${x + r * .6} ${y - r * .8} A${r} ${r} 0 0 1 ${x + r * .6} ${y + r * .8}`);
+    p.style.opacity = talk ? (1 - u) * .9 : 0;
+  });
+  $('sayQuiet').style.opacity = fade(t, 5.2, 5.6, 9.8, 10.4);
+  // pulses travel the path, arriving after ~0.9 s
+  pulses.forEach((c, i) => {
+    const born = 5.1 + i * .38, u = prog(t, born, born + 1.0);
+    const [x, y] = along(u); attr(c, { cx: x, cy: y });
+    c.style.opacity = (born < 10.6 && u > 0 && u < 1) ? 1 : 0;
+  });
+  // speaker plays from ~6.1
+  const loud = t > 6.1 && t < 11.4;
+  const kick = loud ? Math.max(0, Math.sin(t * 13 - 3)) : 0;
+  $('woof').setAttribute('r', 78 + kick * 7); $('woofC').setAttribute('r', 24 + kick * 4);
+  rings.forEach((c, i) => {
+    const u = ((t - 6.1) * .7 + i / 4) % 1;
+    attr(c, { r: 170 + u * 260 }); c.style.opacity = loud ? (1 - u) * .35 * scene : 0;
+  });
+  const sl = fade(t, 6.2, 6.7, 10.8, 11.3);
+  $('sayLoud').style.opacity = sl;
+  $('sayLoud').setAttribute('transform', `translate(1500 330) scale(${.85 + .15 * ease(prog(t, 6.2, 6.8))}) translate(-1500 -330)`);
+  // step caption
+  const s = STEPS.find(([a, b]) => t >= a && t < b);
+  $('step').textContent = s ? s[2] : '';
+  $('step').style.opacity = s ? fade(t, s[0], s[0] + .3, s[1] - .3, s[1]) : 0;
+  $('end').style.opacity = ease(prog(t, 11.9, 12.6)) * (1 - prog(t, 13.5, 14));
+  $('hud').textContent = t.toFixed(2) + ' s';
+}
+
+function layout() { const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.transform = window.RENDER ? '' : `scale(${s})`; }
+layout(); addEventListener('resize', layout);
+const ASSET_BASE = window.ASSET_BASE || '../../docs/assets/github/renders/';
+window.ready = Promise.all([['scrReady', 'black-ready.png'], ['scrLive', 'black-live.png']].map(([id, f]) => new Promise(r => {
+  const im = new Image(); im.onload = im.onerror = () => { $(id).setAttribute('href', im.src); r(); }; im.src = ASSET_BASE + f; })));
+window.seek = seek; window.DURATION = DURATION; window.SIZE = [W, H];
+if (!window.RENDER) {
+  let t = 0, playing = true, last = performance.now();
+  addEventListener('keydown', ev => { if (ev.code === 'Space') playing = !playing; if (ev.code === 'ArrowRight') t += 1; if (ev.code === 'ArrowLeft') t -= 1; t = clamp(t, 0, DURATION); seek(t); });
+  window.ready.then(() => { seek(t); requestAnimationFrame(function tick(now) { if (playing) { t += (now - last) / 1000; if (t > DURATION) t = 0; seek(t); } last = now; requestAnimationFrame(tick); }); });
+} else $('hud').style.display = 'none';
+</script>
+</body>
+</html>
