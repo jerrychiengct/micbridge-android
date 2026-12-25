@@ -116,3 +116,6 @@ A stickman says "Good morning, everyone!"; red pulses carry his voice along the 
 
 - [With a wireless mic](micbridge-how-it-works-mic.mp4): small clip-on mic → phone running MicBridge → Bluetooth speaker (`node render.js video how-it-works.html v=mic`).
 - [Phone as the mic](micbridge-how-it-works-phone.mp4): phone with MicBridge → Bluetooth speaker (`v=phone`).
+- Bahasa Malaysia (sempoi), add `lang=ms`: [dengan mic wireless](micbridge-how-it-works-ms-mic.mp4) · [phone jadi mic](micbridge-how-it-works-ms-phone.mp4). He says "Hai semua, selamat pagi!"; steps read "Pair mic dan speaker, tekan Start / Cakap je kat mic kecik tu / MicBridge hantar suara ke speaker" (phone version: "Buka MicBridge, tekan Start / Cakap terus kat phone / Suara keluar kat speaker. Padu!").
+
+The stickman is a jointed rig (bending knees and elbows) animated with the classic principles: he walks in with a bouncing stride and swinging arms, settles with a small squash, looks down to press Start, crouches before raising the mic (anticipation), lifts it on an arc that slightly overshoots, nods and gestures with an open palm while talking, blinks, does a wide-eyed double take and a squash-and-stretch hop when his voice comes out of the speaker, then lowers the mic and gives a thumbs-up with follow-through. The speaker squashes slightly on each beat.
